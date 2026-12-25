@@ -85,7 +85,7 @@ func _init() -> void:
 	game._handle_powerup_confirm_press(game.powerup_confirm_ok_rect.get_center())
 	if game.target_freeze_timer > 0.0:
 		failures.append("stored freeze stock should not activate without coins")
-	if game.invalid_prompt_text != "Need %d coins." % game.FREEZE_COST:
+	if game.invalid_prompt_text != game._t("Need %d coins.") % game.FREEZE_COST:
 		failures.append("stored freeze should still require coins")
 	# tapping outside the OK button cancels the confirm without charging
 	game.coin_count = 1000

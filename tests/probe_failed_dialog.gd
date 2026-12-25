@@ -1,5 +1,10 @@
 extends SceneTree
 
+func _advance(game, seconds: float) -> void:
+	var steps := int(ceil(seconds * 60.0))
+	for _i in range(steps):
+		game._process(1.0 / 60.0)
+
 func _init() -> void:
 	var scene: PackedScene = load("res://scenes/main.tscn")
 	var game = scene.instantiate()
@@ -81,12 +86,12 @@ func _init() -> void:
 		if game.pending_color_bombs.size() != 1 or game.coin_count != 1000 - game.COLOR_BOMB_COST:
 			failures.append("confirmed bomb must be paid and queued exactly once")
 		last_shot.collision_count = game._launcher_collision_limit(last_shot)
-		game._process(game.COLOR_BOMB_DELAY * 0.25)
+		_advance(game, game.COLOR_BOMB_DELAY * 0.25)
 		if game._has_active_launcher_balls():
 			failures.append("the final shot should have expired")
 		if game.level_failed or game.level_complete or game.pending_color_bombs.size() != 1:
 			failures.append("queued bomb must keep the board running after the final shot expires")
-		game._process(game.COLOR_BOMB_DELAY)
+		_advance(game, game.COLOR_BOMB_DELAY)
 		if not game.pending_color_bombs.is_empty() or game._target_count_for_color("red") != 0:
 			failures.append("paid bomb must detonate without buying extra shots")
 		if game.coin_count != 1000 - game.COLOR_BOMB_COST:
@@ -95,7 +100,7 @@ func _init() -> void:
 			if not game.level_failed or game.level_complete_pending:
 				failures.append("remaining targets must still trigger failure once bombs finish")
 		else:
-			game._process(game.LEVEL_COMPLETE_DELAY_SECONDS + 0.1)
+			_advance(game, game.LEVEL_COMPLETE_DELAY_SECONDS + 0.1)
 			if not game.level_complete or game.level_failed:
 				failures.append("a bomb clearing the final target must complete the level")
 

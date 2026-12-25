@@ -7,7 +7,7 @@ func _init() -> void:
 	await process_frame
 	var failures: Array[String] = []
 	game.settings_language = "en"
-	var expected := ["Bulls' Eye", "Nice Shot", "Incredible", "Touchez", "Perfect"]
+	var expected := ["Bullseye", "Nice Shot", "Incredible", "Touché", "Perfect"]
 	if game.PERFECT_PRAISE_TEXTS.size() != expected.size():
 		failures.append("praise text list size changed")
 	for text in expected:

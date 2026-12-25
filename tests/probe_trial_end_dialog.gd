@@ -56,9 +56,9 @@ func _init() -> void:
 		failures.append("OK did not return to start menu")
 	if game.current_level != 1:
 		failures.append("OK did not reset level to 1 (level=%d)" % game.current_level)
-	# zh strings exist for the new keys.
+	# zh strings exist for the all-clear dialog keys.
 	game.settings_language = "zh"
-	for key in ["You've cleared the POP'EM! demo. Thank you for playing!", "The full version is coming soon. Stay tuned!", "DEMO COMPLETE!", "TAP TO CONTINUE"]:
+	for key in ["All %d levels complete!", "Thanks for playing POP'EM!", "You can replay any level from Select Level.", "ALL CLEAR!", "TAP TO CONTINUE"]:
 		if game._t(key) == key:
 			failures.append("zh translation missing for '%s'" % key)
 	# Restore the shared save.

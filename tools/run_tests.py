@@ -78,9 +78,13 @@ def main() -> int:
         if not probes:
             raise RuntimeError("No regression probes found")
         for probe in probes:
-            test_save = project / "test_progress.cfg"
-            assert test_save.resolve().is_relative_to(project.resolve())
-            test_save.unlink(missing_ok=True)
+            for suffix in ("", ".bak", ".tmp"):
+                test_save = project / ("test_progress.cfg" + suffix)
+                assert test_save.resolve().is_relative_to(project.resolve())
+                test_save.unlink(missing_ok=True)
+            for bad_save in project.glob("test_progress.cfg.bad-*"):
+                assert bad_save.resolve().is_relative_to(project.resolve())
+                bad_save.unlink(missing_ok=True)
             execute(probe.stem, ["--script", "res://tests/" + probe.name], 60, marker=True)
     summary = {"results": results, "passed": sum(x["passed"] for x in results), "total": len(results)}
     (run / "results.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")

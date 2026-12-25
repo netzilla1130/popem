@@ -36,33 +36,55 @@ func _init() -> void:
 	game.set_process(false)
 	var failures: Array[String] = []
 
-	# An incidental second finger must not aim, fire, or cancel the held shot.
-	for level in [1, 26]:
-		for interruption in ["release", "cancel"]:
-			_start(game, level)
-			_touch(game, 3, game._button_center("red"), true)
-			var color := "red"
-			if level == 26:
-				color = "yellow"
-				_drag(game, 3, game._button_center(color))
-			var pull: Vector2 = game._button_center(color) + Vector2(0.0, game.button_radius * game.MAX_PULL_RADIUS_MULTIPLIER * 0.7)
-			_drag(game, 3, pull)
-			var held_position: Vector2 = game.drag_raw_position
-			var held_color: String = game.drag_color
-			_touch(game, 7, game._button_center("blue"), true)
-			_drag(game, 7, pull + Vector2(30.0, 0.0))
-			if game.drag_raw_position != held_position or game.drag_color != held_color:
-				failures.append("level %d: second finger changed the held aim/color" % level)
-			_touch(game, 7, pull, false, interruption == "cancel")
-			if game.shots_used != 0 or not game.drag_active:
-				failures.append("level %d: second finger %s ended the held shot" % [level, interruption])
-			_touch(game, 3, pull, false)
-			if game.shots_used != 1 or game.drag_active:
-				failures.append("level %d: owning finger should release exactly one shot" % level)
-			var expected := "orange" if level == 26 else "red"
-			for ball in game.balls:
-				if not ball.is_target and ball.color_name != expected:
-					failures.append("level %d: owning finger shot used the wrong color" % level)
+	# On normal levels, an incidental second finger must not aim, fire, or cancel the held shot.
+	for interruption in ["release", "cancel"]:
+		_start(game, 1)
+		_touch(game, 3, game._button_center("red"), true)
+		var pull1: Vector2 = game._button_center("red") + Vector2(0.0, game.button_radius * game.MAX_PULL_RADIUS_MULTIPLIER * 0.7)
+		_drag(game, 3, pull1)
+		var held_position: Vector2 = game.drag_raw_position
+		var held_color: String = game.drag_color
+		_touch(game, 7, game._button_center("blue"), true)
+		_drag(game, 7, pull1 + Vector2(30.0, 0.0))
+		if game.drag_raw_position != held_position or game.drag_color != held_color:
+			failures.append("level 1: second finger changed the held aim/color")
+		_touch(game, 7, pull1, false, interruption == "cancel")
+		if game.shots_used != 0 or not game.drag_active:
+			failures.append("level 1: second finger %s ended the held shot" % interruption)
+		_touch(game, 3, pull1, false)
+		if game.shots_used != 1 or game.drag_active:
+			failures.append("level 1: owning finger should release exactly one shot")
+		for ball in game.balls:
+			if not ball.is_target and ball.color_name != "red":
+				failures.append("level 1: owning finger shot used the wrong color")
+
+	# On color-mix levels (26+), a second finger on another primary intentionally hands off to 2-finger mixing.
+	_start(game, 26)
+	var mix_pull_offset := Vector2(0.0, game.button_radius * game.MAX_PULL_RADIUS_MULTIPLIER * 0.7)
+	_touch(game, 3, game._button_center("red"), true)
+	_drag(game, 3, game._button_center("yellow"))
+	if not game.drag_mix_locked or game.drag_mix_result_color != "orange":
+		failures.append("level 26: single-finger drag should lock orange before handoff")
+	_touch(game, 7, game._button_center("blue"), true)
+	if game.drag_mix_locked or game.drag_active or game.mix_touch_drags.size() != 2:
+		failures.append("level 26: second finger should hand off into two-finger color mixing")
+	_drag(game, 3, game._button_center("red") + mix_pull_offset)
+	_drag(game, 7, game._button_center("blue") + mix_pull_offset)
+	_touch(game, 3, game._button_center("red") + mix_pull_offset, false)
+	_touch(game, 7, game._button_center("blue") + mix_pull_offset, false)
+	if game.shots_used != 1:
+		failures.append("level 26: two-finger mix handoff should fire one mixed shot (got %d)" % game.shots_used)
+	var mix_launchers: Array = []
+	for ball in game.balls:
+		if not ball.is_target:
+			mix_launchers.append(ball)
+	if mix_launchers.size() != 2:
+		failures.append("level 26: two-finger red+blue mix should launch two converging balls (got %d)" % mix_launchers.size())
+	else:
+		var mix_colors := [String(mix_launchers[0].color_name), String(mix_launchers[1].color_name)]
+		mix_colors.sort()
+		if mix_colors != ["blue", "red"] or mix_launchers[0].mix_batch_id <= 0 or mix_launchers[0].mix_batch_id != mix_launchers[1].mix_batch_id:
+			failures.append("level 26: two-finger red+blue mix batch invalid (%s, ids %d/%d)" % [str(mix_colors), mix_launchers[0].mix_batch_id, mix_launchers[1].mix_batch_id])
 
 	# Only the finger that pressed a power-up can complete its purchase.
 	_start(game, 2)
