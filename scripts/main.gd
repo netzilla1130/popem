@@ -3,7 +3,7 @@ extends Node2D
 const COLOR_ORDER := ["red", "yellow", "blue"]
 const MIXED_COLOR_ORDER := ["orange", "green", "purple"]
 const POWERUP_BOMB_COLOR_ORDER := ["red", "yellow", "blue"]
-const PERFECT_PRAISE_TEXTS := ["Bulls' Eye", "Nice Shot", "Incredible", "Touchez", "Perfect"]
+const PERFECT_PRAISE_TEXTS := ["Bullseye", "Nice Shot", "Incredible", "Touché", "Perfect"]
 const PERFECT_PRAISE_TEXTS_ZH := ["夯", "漂亮", "帅", "牛", "厉害"]
 const COLOR_WORDS_ZH := {
 	"red": "红", "yellow": "黄", "blue": "蓝",
@@ -21,6 +21,8 @@ const ZH_TEXTS := {
 	"Coins ": "金币 ",
 	"SETTINGS": "设置",
 	"VOLUME": "音量",
+	"VIBRATION: ON": "震动：开",
+	"VIBRATION: OFF": "震动：关",
 	"BACK": "返回",
 	"OK": "确定",
 	"Lv%d  T:%d  S:%d/%d  P:%d": "关%d  目标%d  发%d/%d  直%d",
@@ -42,21 +44,30 @@ const ZH_TEXTS := {
 	"CRYSTAL": "水晶",
 	"MSL": "导弹",
 	"LEVEL CLEAR!": "恭喜过关！",
+	"Shots %d · Best %d": "本次出手 %d · 最少 %d",
+	"NEW BEST!": "新纪录",
+	"REPLAY": "重玩",
 	"PAUSED": "已暂停",
-	"Cost $%d": "花费 $%d",
+	"Cost %d coins": "花费 %d 金币",
 	"Use it now?": "立即使用？",
 	"CONFIRM": "确认",
-	"%s cancelled - $%d back.": "%s已取消，返还 $%d。",
+	"%s cancelled - %d coins back.": "%s已取消，返还 %d 金币。",
 	"BASE": "基础",
 	"PERFECT": "完美",
+	"COMBO x%d": "连击 x%d",
+	"BOOM!": "轰！",
+	"LOCKED": "锁定",
+	"MIX": "混色",
+	"BIG": "合体",
 	"SHOTS LEFT": "剩余出手",
 	"COINS": "金币",
 	"BALANCE ": "余额 ",
 	"TAP FOR NEXT": "点按进入下一关",
 	"TAP TO CONTINUE": "点按继续",
-	"DEMO COMPLETE!": "试玩版通关！",
-	"You've cleared the POP'EM! demo. Thank you for playing!": "您已通关彩弹爆爆试玩版，感谢支持！",
-	"The full version is coming soon. Stay tuned!": "正式版近日即将上市，敬请期待。",
+	"ALL CLEAR!": "全部通关！",
+	"All %d levels complete!": "%d 关全部完成，",
+	"Thanks for playing POP'EM!": "感谢游玩彩弹爆爆！",
+	"You can replay any level from Select Level.": "想再玩，可以从选关界面挑一关。",
 	"Release %s %s": "松手发射 %s（%s色）",
 	"Release %s  |  Power %d%%": "松手发射 %s ｜ 力度 %d%%",
 	"Release to fire  |  Power %d%%": "松手发射 ｜ 力度 %d%%",
@@ -68,9 +79,9 @@ const ZH_TEXTS := {
 	"Release both colors together.": "两指同时松开。",
 	"OUT OF SHOTS": "出手用完",
 	"All shots are used up.": "出手次数已经用完。",
-	"Buy +%d shots for $%d": "购买 +%d 次出手（$%d）",
+	"Buy +%d shots for %d coins": "购买 +%d 次出手（%d 金币）",
 	"and keep popping?": "继续闯关？",
-	"Extra shots cost $%d.": "补充出手需要 $%d。",
+	"Extra shots cost %d coins.": "补充出手需要 %d 金币。",
 	"Not enough coins - retry!": "金币不足，重打本关！",
 	"BUY +%d": "购买 +%d",
 	"RETRY": "重试",
@@ -79,6 +90,7 @@ const ZH_TEXTS := {
 	"Pull %s down/sideways": "把%s色球向下或侧向拉",
 	"%s first.": "先%s。",
 	"Choose two different colors.": "请选择两种不同的颜色。",
+	"Progress not saved. Check storage space.": "进度没有存上，请检查存储空间",
 	"Use two colors at once.": "需要同时使用两种颜色。",
 	"Mix two different base colors.": "请混合两种不同的基础色。",
 	"Pull both colors farther.": "两个颜色都要拉得更远些。",
@@ -95,7 +107,7 @@ const ZH_TEXTS := {
 	"No missiles.": "没有导弹。",
 	"No targets to freeze.": "没有可冻结的目标。",
 	"Targets frozen for 5s.": "目标已冻结 5 秒。",
-	"No %s targets.": "没有%s色目标。",
+	"No %s targets.": "场上没有%s色目标。",
 	"%s bomb destroyed %d.": "%s色炸弹消灭 %d 个目标。",
 	"Pull a color to fire %s.": "拉任意颜色球发射%s。",
 	"Need %d coins.": "需要 %d 金币。",
@@ -117,8 +129,7 @@ const ZH_TEXTS := {
 	"%s BOMB": "%s色炸弹",
 	"CANCEL": "取消",
 	"Pick a visible color slot.": "点选一个可见的颜色卡。",
-	"All targets of that color lose 1 HP.": "该颜色的所有目标扣 1 点血。",
-	"Mixed-color bombs unlock on mix levels.": "混色炸弹在混色关卡解锁。",
+	"Destroys every target of that color.": "直接消灭该颜色的所有目标。",
 	"Solo shots can't pop mixed targets - drag onto another color to mix!": "单色球打不掉混色目标——横向拖到另一颗色球上混色！",
 	"%s bomb incoming!": "%s炸弹即将引爆！",
 	"CRYSTAL BALL": "水晶球",
@@ -182,6 +193,8 @@ const ZH_HANT_TEXTS := {
 	"Coins ": "金幣 ",
 	"SETTINGS": "設定",
 	"VOLUME": "音量",
+	"VIBRATION: ON": "震動：開",
+	"VIBRATION: OFF": "震動：關",
 	"BACK": "返回",
 	"OK": "確定",
 	"Lv%d  T:%d  S:%d/%d  P:%d": "關%d  目標%d  發%d/%d  直%d",
@@ -203,21 +216,30 @@ const ZH_HANT_TEXTS := {
 	"CRYSTAL": "水晶",
 	"MSL": "導彈",
 	"LEVEL CLEAR!": "恭喜過關！",
+	"Shots %d · Best %d": "本次出手 %d · 最少 %d",
+	"NEW BEST!": "新紀錄",
+	"REPLAY": "重玩",
 	"PAUSED": "已暫停",
-	"Cost $%d": "花費 $%d",
+	"Cost %d coins": "花費 %d 金幣",
 	"Use it now?": "立即使用？",
 	"CONFIRM": "確認",
-	"%s cancelled - $%d back.": "%s已取消，返還 $%d。",
+	"%s cancelled - %d coins back.": "%s已取消，返還 %d 金幣。",
 	"BASE": "基礎",
 	"PERFECT": "完美",
+	"COMBO x%d": "連擊 x%d",
+	"BOOM!": "轟！",
+	"LOCKED": "鎖定",
+	"MIX": "混色",
+	"BIG": "合體",
 	"SHOTS LEFT": "剩餘出手",
 	"COINS": "金幣",
 	"BALANCE ": "餘額 ",
 	"TAP FOR NEXT": "點按進入下一關",
 	"TAP TO CONTINUE": "點按繼續",
-	"DEMO COMPLETE!": "試玩版通關！",
-	"You've cleared the POP'EM! demo. Thank you for playing!": "您已通關彩彈爆爆試玩版，感謝支持！",
-	"The full version is coming soon. Stay tuned!": "正式版近日即將上市，敬請期待。",
+	"ALL CLEAR!": "全部通關！",
+	"All %d levels complete!": "%d 關全部完成，",
+	"Thanks for playing POP'EM!": "感謝遊玩彩彈爆爆！",
+	"You can replay any level from Select Level.": "想再玩，可以從選關介面挑一關。",
 	"Release %s %s": "鬆手發射 %s（%s色）",
 	"Release %s  |  Power %d%%": "鬆手發射 %s ｜ 力度 %d%%",
 	"Release to fire  |  Power %d%%": "鬆手發射 ｜ 力度 %d%%",
@@ -229,9 +251,9 @@ const ZH_HANT_TEXTS := {
 	"Release both colors together.": "兩指同時鬆開。",
 	"OUT OF SHOTS": "出手用完",
 	"All shots are used up.": "出手次數已經用完。",
-	"Buy +%d shots for $%d": "購買 +%d 次出手（$%d）",
+	"Buy +%d shots for %d coins": "購買 +%d 次出手（%d 金幣）",
 	"and keep popping?": "繼續闖關？",
-	"Extra shots cost $%d.": "補充出手需要 $%d。",
+	"Extra shots cost %d coins.": "補充出手需要 %d 金幣。",
 	"Not enough coins - retry!": "金幣不足，重打本關！",
 	"BUY +%d": "購買 +%d",
 	"RETRY": "重試",
@@ -240,6 +262,7 @@ const ZH_HANT_TEXTS := {
 	"Pull %s down/sideways": "把%s色球向下或側向拉",
 	"%s first.": "先%s。",
 	"Choose two different colors.": "請選擇兩種不同的顏色。",
+	"Progress not saved. Check storage space.": "進度沒有存上，請檢查儲存空間",
 	"Use two colors at once.": "需要同時使用兩種顏色。",
 	"Mix two different base colors.": "請混合兩種不同的基礎色。",
 	"Pull both colors farther.": "兩個顏色都要拉得更遠些。",
@@ -256,7 +279,7 @@ const ZH_HANT_TEXTS := {
 	"No missiles.": "沒有導彈。",
 	"No targets to freeze.": "沒有可凍結的目標。",
 	"Targets frozen for 5s.": "目標已凍結 5 秒。",
-	"No %s targets.": "沒有%s色目標。",
+	"No %s targets.": "場上沒有%s色目標。",
 	"%s bomb destroyed %d.": "%s色炸彈消滅 %d 個目標。",
 	"Pull a color to fire %s.": "拉任意顏色球發射%s。",
 	"Need %d coins.": "需要 %d 金幣。",
@@ -278,8 +301,7 @@ const ZH_HANT_TEXTS := {
 	"%s BOMB": "%s色炸彈",
 	"CANCEL": "取消",
 	"Pick a visible color slot.": "點選一個可見的顏色卡。",
-	"All targets of that color lose 1 HP.": "該顏色的所有目標扣 1 點血。",
-	"Mixed-color bombs unlock on mix levels.": "混色炸彈在混色關卡解鎖。",
+	"Destroys every target of that color.": "直接消滅該顏色的所有目標。",
 	"Solo shots can't pop mixed targets - drag onto another color to mix!": "單色球打不掉混色目標——橫向拖到另一顆色球上混色！",
 	"%s bomb incoming!": "%s炸彈即將引爆！",
 	"CRYSTAL BALL": "水晶球",
@@ -374,10 +396,10 @@ const PRAISE_VOICE_STREAMS := {
 	"厉害": preload("res://assets/audio/praise/zh_lihai.ogg"),
 	"帥": preload("res://assets/audio/praise/zh_shuai.ogg"),
 	"厲害": preload("res://assets/audio/praise/zh_lihai.ogg"),
-	"Bulls' Eye": preload("res://assets/audio/praise/en_bullseye.ogg"),
+	"Bullseye": preload("res://assets/audio/praise/en_bullseye.ogg"),
 	"Nice Shot": preload("res://assets/audio/praise/en_niceshot.ogg"),
 	"Incredible": preload("res://assets/audio/praise/en_incredible.ogg"),
-	"Touchez": preload("res://assets/audio/praise/en_touchez.ogg"),
+	"Touché": preload("res://assets/audio/praise/en_touchez.ogg"),
 	"Perfect": preload("res://assets/audio/praise/en_perfect.ogg"),
 }
 const UI_PRESS_SECONDS := 0.14
@@ -459,8 +481,12 @@ const FULL_CHARGE_BURST_MULTIPLIER := 1.5
 const FULL_CHARGE_BURST_DECAY := 4.0
 const PLAYER_BALL_DRAG_PER_SECOND := 0.05
 const PLAYER_BALL_BOUNCE_RESTITUTION := 0.93
+const PLAY_STEP := 1.0 / 60.0
+const PLAY_CATCHUP_STEPS := 4
 const PLAYER_BALL_MIN_ALIVE_SPEED := BASE_SPEED * 0.4
 const MIN_LAUNCH_PULL_RATIO := 0.18
+const NO_POINTER := -2
+const MOUSE_POINTER := -1
 const MAX_LAUNCH_ANGLE_DEGREES := 60.0
 const MIX_DRAG_OVERLAP_DISTANCE_RATIO := 0.86
 const MIX_RETARGET_TENSION_LIMIT := 0.08
@@ -469,9 +495,20 @@ const LAUNCHER_BOTTOM_PULL_SPACE := 128.0
 const LAUNCHER_CHANNEL_HEIGHT := 30.0
 const MAX_PULL_RADIUS_MULTIPLIER := 2.55
 const LEVEL_TARGET_COUNTS := [3, 5, 7, 9, 12, 3, 5, 7, 9, 12, 3, 5, 7, 9, 12, 4, 6, 8, 10, 12, 6, 9, 9, 12, 12, 6, 8, 10, 10, 12]
-const LEVEL_SHOT_LIMITS := [4, 7, 10, 12, 16, 6, 8, 11, 14, 18, 7, 10, 14, 17, 21, 7, 10, 13, 16, 19, 12, 16, 17, 21, 23, 14, 18, 22, 24, 28]
+const LEVEL_SHOT_LIMITS := [4, 7, 10, 12, 16, 6, 8, 11, 14, 18, 7, 10, 14, 17, 21, 9, 7, 11, 20, 17, 7, 13, 15, 22, 23, 9, 12, 17, 20, 22]
 const SHOT_LIMIT_BONUS := 5
+# Maximum shots for 3 and 2 stars. Every other clear earns one.
+const STAR_SHOT_LIMITS := [
+	[3, 4], [5, 6], [7, 8], [9, 10], [12, 13],
+	[3, 4], [5, 6], [7, 8], [9, 10], [12, 13],
+	[3, 4], [5, 6], [7, 8], [9, 10], [13, 15],
+	[4, 5], [6, 7], [8, 9], [12, 15], [13, 16],
+	[5, 6], [8, 11], [9, 12], [16, 21], [17, 21],
+	[4, 5], [6, 8], [8, 11], [10, 13], [12, 16],
+]
 const SAVE_PATH := "user://popem_progress.cfg"
+const SAVE_BACKUP_PATH := SAVE_PATH + ".bak"
+const SAVE_FORMAT_VERSION := 2
 const TARGET_RADIUS := 18.0
 const BLACK_HOLE_RADIUS := TARGET_RADIUS * 3.0
 const LAUNCH_RADIUS := 20.0
@@ -538,6 +575,20 @@ const POWERUP_DUPLICATE_PRESS_WINDOW_SECONDS := 0.18
 const POWERUP_DUPLICATE_PRESS_DISTANCE := 22.0
 const PARTICLE_COUNT := 34
 const AUDIO_MIX_RATE := 44100
+const EXPLOSION_VOICE_COUNT := 8
+const FX_VOICE_COUNT := 6
+const HITSTOP_MAX_SECONDS := 0.08
+const HITSTOP_BLEND_SECONDS := 0.045
+const SHAKE_MAX_AMPLITUDE := 6.0
+const SHAKE_MAX_DURATION := 0.20
+const MISSILE_PARTICLE_CAP := 215
+const COMBO_WINDOW_SECONDS := 2.8
+# Centralized vibration/haptics tuning table for device testing (Android/Web/WeChat)
+const HAPTIC_PROFILES := {
+	"light": {"ms": 24, "amplitude": 0.65, "wechat": "medium"},
+	"medium": {"ms": 40, "amplitude": 0.95, "wechat": "heavy"},
+	"heavy": {"ms": 60, "amplitude": 1.0, "wechat": "heavy"},
+}
 const COLLISION_SOUND_DURATION := 0.074
 const COLLISION_SOUND_MIN_INTERVAL := 0.045
 const WALL_SOUND_MIN_INTERVAL := 0.06
@@ -573,11 +624,13 @@ const COMPLETE_COIN_COUNT_DELAY := 0.72
 const COMPLETE_COIN_COUNT_SECONDS := 1.25
 const COIN_CHIME_DURATION := 0.055
 const COIN_CHIME_MIN_INTERVAL := 0.045
+const COIN_CHIME_PITCH_COUNT := 9
 
 var arena := Rect2(58.0, 54.0, 424.0, 748.0)
 var launcher_panel := Rect2(70.0, 802.0, 400.0, 94.0)
 var button_radius := 36.0
 var rng := RandomNumberGenerator.new()
+var audio_rng := RandomNumberGenerator.new()
 var balls: Array[GameBall] = []
 var particles: Array[BurstParticle] = []
 var floating_texts: Array[FloatingText] = []
@@ -595,14 +648,26 @@ var shots_fired := {
 var level_complete := false
 var level_failed := false
 var current_level := 1
+var play_accumulator := 0.0
+var play_clock := 0.0
+var draw_step_fraction := 1.0
+var drag_pointer := NO_POINTER
+var powerup_pointer := NO_POINTER
+var progress_write_blocked := false
+var last_progress_write_ok := true
+var save_failure_shown := false
+var save_failure_left := 0.0
 var shots_used := 0
+# Missing keys mean no recorded result. Zero is a valid bomb-only clear.
+var best_shots := {}
+var last_level_stars := 0
+var last_level_new_record := false
 var shot_limit := 0
 var extra_shot_purchases := 0
 var invalid_prompt_timer := 0.0
 var invalid_prompt_text := ""
 var prompt_at_launcher := false
 var drag_active := false
-var active_touch_index := -1
 var drag_color := ""
 var drag_position := Vector2.ZERO
 var drag_raw_position := Vector2.ZERO
@@ -625,6 +690,7 @@ var crystal_stock := 0
 var antimatter_stock := 0
 var missile_stock := 0
 var armed_special_kind := ""
+var pending_refund_notice := 0
 var target_freeze_timer := 0.0
 var level_perfect_hits := 0
 var last_level_reward := 0
@@ -637,6 +703,11 @@ var level_complete_anim_time := 0.0
 var level_complete_last_coin_chime_time := -999.0
 var level_complete_last_displayed_coin_reward := 0
 var level_complete_panel_rect := Rect2()
+var level_complete_prewarm_key := ""
+var level_complete_prewarm_step := 0
+var deferred_save_pending := false
+var deferred_save_frames := 0
+var deferred_save_level := 1
 var powerup_slots := {}
 var powerup_bar_rect := Rect2()
 var powerup_scroll_offset := 0.0
@@ -698,6 +769,7 @@ var level_intro_lines := []
 var level_intro_dialog_rect := Rect2()
 var level_failed_dialog_rect := Rect2()
 var level_failed_ok_rect := Rect2()
+var level_failed_buy_rect := Rect2()
 var powerup_confirm_active := false
 var powerup_confirm_id := ""
 var powerup_confirm_dialog_rect := Rect2()
@@ -728,6 +800,22 @@ var powerup_help_dialog_rect := Rect2()
 var powerup_help_ok_rect := Rect2()
 var powerup_help_cancel_rect := Rect2()
 var audio_player: AudioStreamPlayer
+var explosion_voices: Array[AudioStreamPlayer] = []
+var explosion_waves := {}
+var next_explosion_voice := 0
+var fx_voices: Array[AudioStreamPlayer] = []
+var fx_waves := {}
+var next_fx_voice := 0
+var fx_rng := RandomNumberGenerator.new()
+var settings_vibration := true
+var hitstop_timer := 0.0
+var hitstop_blend_timer := 0.0
+var shake_timer := 0.0
+var shake_duration := 0.0
+var shake_amplitude := 0.0
+var combo_count := 0
+var combo_timer := 0.0
+var finale_confetti_timer := 0.0
 var collision_audio_player: AudioStreamPlayer
 var music_player: AudioStreamPlayer
 var current_bgm: AudioStream = null
@@ -744,6 +832,8 @@ var level_complete_delay_timer := 0.0
 
 class GameBall:
 	var position: Vector2
+	var previous_position: Vector2
+	var previous_spin := 0.0
 	var velocity: Vector2
 	var speed: float
 	var radius: float
@@ -770,9 +860,17 @@ class GameBall:
 	var spin_velocity := 0.0
 	var swallow_timer := -1.0
 	var swallow_base_radius := 0.0
+	var hit_flash_timer := 0.0
+	var hit_punch_timer := 0.0
+	var hit_recoil := Vector2.ZERO
+	var deflect_flash_timer := 0.0
+	var hitstop_frozen_pos := Vector2.ZERO
+	var hitstop_frozen_spin := 0.0
+	var hitstop_frozen_valid := false
 
 	func _init(ball_position: Vector2, ball_velocity: Vector2, ball_speed: float, ball_radius: float, ball_color_name: String, target: bool) -> void:
 		position = ball_position
+		previous_position = ball_position
 		velocity = ball_velocity
 		speed = ball_speed
 		radius = ball_radius
@@ -795,58 +893,105 @@ class FloatingText:
 
 class BurstParticle:
 	var position: Vector2
+	var previous_position: Vector2
 	var velocity: Vector2
 	var color: Color
 	var radius: float
 	var kind := "puff"
 	var life := 0.42
 	var max_life := 0.42
+	var behind_balls := false
+	var angle := 0.0
+	var spin := 0.0
+	var visual_delay := 0.0
 
-	func _init(particle_position: Vector2, particle_velocity: Vector2, particle_color: Color, particle_radius: float, particle_kind := "puff", particle_life := 0.42) -> void:
+	func _init(particle_position: Vector2, particle_velocity: Vector2, particle_color: Color, particle_radius: float, particle_kind := "puff", particle_life := 0.42, draw_behind := false, init_angle := 0.0, init_spin := 0.0, init_visual_delay := 0.0) -> void:
 		position = particle_position
+		previous_position = particle_position
 		velocity = particle_velocity
 		color = particle_color
 		radius = particle_radius
 		kind = particle_kind
 		life = particle_life
 		max_life = particle_life
+		behind_balls = draw_behind
+		angle = init_angle
+		spin = init_spin
+		visual_delay = init_visual_delay
 
 func _ready() -> void:
 	rng.randomize()
+	audio_rng.randomize()
+	fx_rng.randomize()
 	_setup_audio()
 	_setup_labels()
 	_load_progress()
 	_update_layout()
 	_show_start_menu()
+	get_tree().set_auto_accept_quit(false)
+	get_tree().set_quit_on_go_back(false)
 	set_process(true)
 
+const EXIT_AUDIO_DRAIN_SECONDS := 0.10
+var exiting := false
+var exit_audio_stopped := false
+
+func _request_exit() -> void:
+	if exiting:
+		return
+	exiting = true
+	set_process(false)
+	set_process_input(false)
+	if level_complete_pending:
+		_finalize_level_complete(true, false)
+	_flush_pending_progress_save()
+	_stop_exit_audio()
+	await get_tree().create_timer(EXIT_AUDIO_DRAIN_SECONDS, true, false, true).timeout
+	get_tree().quit()
+
+func _stop_exit_audio() -> void:
+	exit_audio_stopped = true
+	# A player's default exit notification only pauses its stream. Stop and
+	# detach all playbacks while the audio server can still drain them.
+	for child in get_children():
+		if child is AudioStreamPlayer:
+			child.stop()
+			child.stream = null
+
+func _exit_tree() -> void:
+	_flush_pending_progress_save()
+	if exit_audio_stopped or music_player == null:
+		return
+	# SceneTree.quit() and --quit-after bypass window/back notifications.
+	_stop_exit_audio()
+	if not OS.has_feature("web"):
+		OS.delay_msec(int(EXIT_AUDIO_DRAIN_SECONDS * 1000.0))
+
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_SIZE_CHANGED:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		_request_exit()
+	elif what == NOTIFICATION_WM_SIZE_CHANGED:
 		_update_layout()
 		queue_redraw()
+	elif what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT or what == NOTIFICATION_APPLICATION_PAUSED:
+		if level_complete_pending:
+			_finalize_level_complete(true)
+		_flush_pending_progress_save()
+		_clear_drag()
+		_clear_powerup_touch()
 
 func _input(event: InputEvent) -> void:
-	# Handle the physical event once, without its mouse/touch emulation copy.
 	if event.device == InputEvent.DEVICE_ID_EMULATION:
 		return
-	# Only the finger that began a launcher or power-up gesture may finish it.
-	if event is InputEventScreenTouch:
-		if event.pressed:
-			if active_touch_index != -1 and event.index != active_touch_index:
-				return
-		else:
-			if event.index != active_touch_index:
-				return
-			active_touch_index = -1
-	elif event is InputEventScreenDrag and event.index != active_touch_index:
-		return
-
-	# A canceled system gesture is not a release to fire or buy a power-up.
+	if position != Vector2.ZERO and (event is InputEventMouse or event is InputEventScreenTouch or event is InputEventScreenDrag):
+		# The whole board moves during shake. Use its current offset for each event.
+		event = make_input_local(event)
 	if event is InputEventScreenTouch and event.canceled:
-		_clear_drag()
-		queue_redraw()
+		if event.index == drag_pointer or mix_touch_drags.has(event.index):
+			_clear_drag()
+		if event.index == powerup_pointer:
+			_clear_powerup_touch()
 		return
-
 	if menu_active:
 		if _is_primary_press(event):
 			var menu_press_position := _primary_press_position(event)
@@ -859,11 +1004,15 @@ func _input(event: InputEvent) -> void:
 		return
 
 	if powerup_confirm_active:
+		_clear_drag()
+		_clear_powerup_touch()
 		if _is_primary_press(event):
 			_handle_powerup_confirm_press(_primary_press_position(event))
 		return
 
 	if powerup_help_active:
+		_clear_drag()
+		_clear_powerup_touch()
 		if _is_primary_press(event):
 			_handle_powerup_help_press(_primary_press_position(event))
 		return
@@ -872,6 +1021,8 @@ func _input(event: InputEvent) -> void:
 		return
 
 	if level_intro_active:
+		_clear_drag()
+		_clear_powerup_touch()
 		if _is_primary_press(event):
 			_handle_level_intro_press(_primary_press_position(event))
 		return
@@ -883,6 +1034,9 @@ func _input(event: InputEvent) -> void:
 				_layout_level_failed_dialog()
 			if level_failed_ok_rect.has_point(press_position):
 				_register_ui_press("failed_ok")
+				_start_level()
+			elif level_failed_buy_rect.has_point(press_position) and coin_count >= _extra_shot_cost():
+				_register_ui_press("failed_buy")
 				_handle_failed_level_press()
 		return
 
@@ -893,8 +1047,11 @@ func _input(event: InputEvent) -> void:
 
 	if level_complete:
 		if _is_primary_press(event):
+			_flush_pending_progress_save()
 			_play_ui_click_sound()
-			if current_level >= LEVEL_TARGET_COUNTS.size():
+			if _complete_replay_rect().has_point(_primary_press_position(event)):
+				_start_level()
+			elif current_level >= LEVEL_TARGET_COUNTS.size():
 				_show_trial_end_dialog()
 			else:
 				_start_next_level()
@@ -905,37 +1062,59 @@ func _input(event: InputEvent) -> void:
 		game_paused = not game_paused
 		if game_paused:
 			_clear_drag()
+			_clear_powerup_touch()
 		queue_redraw()
 		return
 
 	if game_paused:
 		return
 
-	if _handle_powerup_input(event):
-		if event is InputEventScreenTouch and event.pressed:
-			active_touch_index = event.index
+	if not drag_active and mix_touch_drags.is_empty() and _handle_powerup_input(event):
+		return
+	if powerup_touch_active:
 		return
 
 	if event is InputEventScreenTouch:
-		if event.pressed:
+		_handle_launch_touch(event)
+	elif event is InputEventScreenDrag:
+		if event.index == drag_pointer and drag_active:
+			_update_drag(event.position)
+		_handle_mix_screen_drag(event)
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed and drag_pointer == NO_POINTER and mix_touch_drags.is_empty():
 			_begin_drag(event.position)
 			if drag_active:
-				active_touch_index = event.index
-		else:
+				drag_pointer = MOUSE_POINTER
+		elif not event.pressed and drag_pointer == MOUSE_POINTER:
 			_release_drag(event.position)
-	elif event is InputEventScreenDrag:
-		_update_drag(event.position)
-	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		if event.pressed:
-			_begin_drag(event.position)
-		else:
-			_release_drag(event.position)
-	elif event is InputEventMouseMotion and drag_active and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+	elif event is InputEventMouseMotion and drag_pointer == MOUSE_POINTER and drag_active and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		_update_drag(event.position)
 	elif event is InputEventKey and event.pressed and not event.echo:
 		var selected_color := _keyboard_color(event)
 		if selected_color != "":
 			_launch_color(selected_color, 0.55)
+
+func _handle_launch_touch(event: InputEventScreenTouch) -> void:
+	if event.pressed:
+		if drag_pointer == NO_POINTER and mix_touch_drags.is_empty():
+			_begin_drag(event.position)
+			if drag_active:
+				drag_pointer = event.index
+				if _can_use_mix_touch_input():
+					_begin_mix_touch(event.index, event.position)
+		elif drag_active and drag_pointer >= 0 and event.index != drag_pointer and mix_touch_drags.has(drag_pointer):
+			_begin_mix_touch(event.index, event.position)
+			if mix_touch_drags.size() == 2:
+				_clear_drag_mix_lock()
+				drag_active = false
+				drag_color = ""
+				drag_pointer = NO_POINTER
+		return
+	if drag_active and event.index == drag_pointer:
+		mix_touch_drags.erase(event.index)
+		_release_drag(event.position)
+	elif not drag_active and mix_touch_drags.has(event.index):
+		_release_mix_touch(event.index, event.position)
 
 func _can_use_mix_touch_input() -> bool:
 	return _level_has_color_mixing() and (armed_special_kind == "" or _is_mixed_launch_special(armed_special_kind))
@@ -957,16 +1136,22 @@ func _primary_press_position(event: InputEvent) -> Vector2:
 
 func _handle_powerup_input(event: InputEvent) -> bool:
 	if event is InputEventScreenTouch:
-		if event.pressed:
-			return _begin_powerup_touch(event.position)
-		return _release_powerup_touch(event.position)
+		if event.pressed and not powerup_touch_active:
+			if _begin_powerup_touch(event.position):
+				powerup_pointer = event.index
+				return true
+		elif not event.pressed and powerup_pointer == event.index:
+			return _release_powerup_touch(event.position)
 	if event is InputEventScreenDrag:
-		return _update_powerup_touch(event.position)
+		return powerup_pointer == event.index and _update_powerup_touch(event.position)
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		if event.pressed:
-			return _begin_powerup_touch(event.position)
-		return _release_powerup_touch(event.position)
-	if event is InputEventMouseMotion and powerup_touch_active and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		if event.pressed and not powerup_touch_active:
+			if _begin_powerup_touch(event.position):
+				powerup_pointer = MOUSE_POINTER
+				return true
+		elif not event.pressed and powerup_pointer == MOUSE_POINTER:
+			return _release_powerup_touch(event.position)
+	if event is InputEventMouseMotion and powerup_pointer == MOUSE_POINTER and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		return _update_powerup_touch(event.position)
 	return false
 
@@ -1026,6 +1211,7 @@ func _release_powerup_touch(position: Vector2) -> bool:
 	return true
 
 func _clear_powerup_touch() -> void:
+	powerup_pointer = NO_POINTER
 	powerup_touch_active = false
 	powerup_touch_start_position = Vector2.ZERO
 	powerup_touch_last_position = Vector2.ZERO
@@ -1057,9 +1243,18 @@ func _handle_back_button_press(position: Vector2) -> bool:
 
 func _return_to_start_menu() -> void:
 	_clear_drag()
+	var settled_now := level_complete_pending
+	if settled_now:
+		_finalize_level_complete(true, false)
+	else:
+		_refund_unused_paid_powerups()
 	if level_complete:
 		current_level = current_level + 1 if current_level < LEVEL_TARGET_COUNTS.size() else 1
-	_save_progress(current_level)
+		if not settled_now:
+			_save_progress(current_level)
+	victory_fade_timer = 0.0
+	if victory_player != null:
+		victory_player.stop()
 	_show_start_menu()
 	queue_redraw()
 
@@ -1068,6 +1263,8 @@ var jank_draw_usec: int = 0
 var jank_process_usec: int = 0
 
 func _process(delta: float) -> void:
+	_poll_pending_progress_save()
+	save_failure_left = maxf(0.0, save_failure_left - delta)
 	var frame_usec := Time.get_ticks_usec()
 	if jank_prev_frame_usec >= 0 and not menu_active and OS.is_debug_build():
 		var gap_ms := float(frame_usec - jank_prev_frame_usec) / 1000.0
@@ -1080,11 +1277,30 @@ func _process(delta: float) -> void:
 		if back_menu_delay_timer <= 0.0 and not menu_active:
 			_return_to_start_menu()
 	if menu_active:
+		play_accumulator = 0.0
+		draw_step_fraction = 1.0
+		hitstop_timer = 0.0
+		hitstop_blend_timer = 0.0
+		shake_timer = 0.0
+		position = Vector2.ZERO
 		menu_anim_time += delta
+		invalid_prompt_timer = maxf(0.0, invalid_prompt_timer - delta)
 		_update_start_menu_labels()
 		queue_redraw()
 		return
 	effects_anim_time += delta
+	_step_visual_fx(delta)
+	if level_complete:
+		_step_level_complete_panel(delta)
+	play_accumulator = minf(play_accumulator + delta, PLAY_STEP * PLAY_CATCHUP_STEPS)
+	while play_accumulator + 0.0000001 >= PLAY_STEP:
+		play_accumulator = maxf(0.0, play_accumulator - PLAY_STEP)
+		play_clock += PLAY_STEP
+		_tick_play(PLAY_STEP)
+	draw_step_fraction = clampf(play_accumulator / PLAY_STEP, 0.0, 1.0)
+	queue_redraw()
+
+func _tick_play(delta: float) -> void:
 	if victory_fade_timer > 0.0:
 		victory_fade_timer = maxf(victory_fade_timer - delta, 0.0)
 		if victory_player != null:
@@ -1113,7 +1329,6 @@ func _process(delta: float) -> void:
 	if level_complete:
 		_step_particles(delta)
 		_step_floating_texts(delta)
-		_step_level_complete_panel(delta)
 		_update_prompt()
 		queue_redraw()
 		return
@@ -1147,6 +1362,7 @@ func _process(delta: float) -> void:
 		meow_player.stream_paused = false
 	if target_freeze_timer > 0.0:
 		target_freeze_timer = maxf(target_freeze_timer - delta, 0.0)
+	_step_play_fx_timers(delta)
 	_step_furball_lifetimes(delta)
 	_step_pending_bombs(delta)
 	_update_charging_audio()
@@ -1164,20 +1380,25 @@ func _draw() -> void:
 		jank_process_usec = draw_start_usec - jank_prev_frame_usec
 	if menu_active:
 		_draw_start_menu()
+		_draw_prompt_tag()
 		return
-	_draw_menu_background(get_viewport_rect().size)
+	var viewport_size := get_viewport_rect().size
+	_draw_level_complete_prewarm(viewport_size)
+	_draw_menu_background(viewport_size)
 	_draw_back_button()
 	_draw_arena()
 	_draw_disco_lights()
 	_draw_top_hud()
 	_draw_black_hole()
+	_draw_particles(true)
 	_draw_balls()
 	_draw_missile_locks()
-	_draw_particles()
+	_draw_particles(false)
 	_draw_launcher()
 	_draw_powerup_bar()
 	_draw_launcher_bands()
-	_draw_prompt_tag()
+	if save_failure_left <= 0.0:
+		_draw_prompt_tag()
 	_draw_pause_overlay()
 	_draw_pause_button()
 	_draw_level_complete_panel()
@@ -1186,6 +1407,8 @@ func _draw() -> void:
 	_draw_powerup_help_dialog()
 	_draw_powerup_confirm_dialog()
 	_draw_level_failed_dialog()
+	if save_failure_left > 0.0:
+		_draw_prompt_tag()
 	jank_draw_usec = Time.get_ticks_usec() - draw_start_usec
 
 func _setup_labels() -> void:
@@ -1223,6 +1446,24 @@ func _setup_audio() -> void:
 	audio_player.stream = stream
 	add_child(audio_player)
 	audio_player.play()
+	for index in range(EXPLOSION_VOICE_COUNT):
+		var voice := AudioStreamPlayer.new()
+		add_child(voice)
+		explosion_voices.append(voice)
+	for color_name in ["red", "yellow", "blue", "orange", "green", "purple"]:
+		explosion_waves[color_name] = _build_explosion_wave(color_name, 20261224 + explosion_waves.size())
+	_setup_fx_audio_bank()
+	if OS.has_feature("web"):
+		# Web Audio converts the stream on registration. Pay that cost at load, before combat.
+		for wave in explosion_waves.values():
+			AudioServer.register_stream_as_sample(wave)
+		for fx_wave in fx_waves.values():
+			AudioServer.register_stream_as_sample(fx_wave)
+		AudioServer.register_stream_as_sample(SFX_MISSILE_EXPLOSION_STREAM)
+		AudioServer.register_stream_as_sample(SFX_MISSILE_FLIGHT_STREAM)
+		for praise in PRAISE_VOICE_STREAMS.values():
+			if not AudioServer.is_stream_registered_as_sample(praise):
+				AudioServer.register_stream_as_sample(praise)
 
 	collision_audio_player = AudioStreamPlayer.new()
 	var collision_stream := AudioStreamGenerator.new()
@@ -1410,6 +1651,7 @@ func _layout_level_select() -> void:
 	var cols := 5
 	var chip: float = 74.0 * scale
 	var gap: float = 12.0 * scale
+	var row_gap: float = 31.0 * scale
 	var grid_width: float = cols * chip + (cols - 1) * gap
 	var origin_x: float = (viewport_size.x - grid_width) * 0.5
 	var origin_y: float = viewport_size.y * 0.20
@@ -1417,12 +1659,12 @@ func _layout_level_select() -> void:
 		var col := index % cols
 		var row := int(floor(float(index) / float(cols)))
 		level_select_buttons["level_%d" % (index + 1)] = Rect2(
-			Vector2(origin_x + col * (chip + gap), origin_y + row * (chip + gap)),
+			Vector2(origin_x + col * (chip + gap), origin_y + row * (chip + row_gap)),
 			Vector2(chip, chip))
 	var rows := int(ceilf(float(LEVEL_TARGET_COUNTS.size()) / float(cols)))
 	var back_size := Vector2(250.0 * scale, 82.0 * scale)
 	level_select_buttons["back"] = Rect2(
-		Vector2((viewport_size.x - back_size.x) * 0.5, origin_y + rows * (chip + gap) + 22.0 * scale),
+		Vector2((viewport_size.x - back_size.x) * 0.5, origin_y + rows * (chip + row_gap) + 22.0 * scale),
 		back_size)
 
 func _handle_level_select_press(position: Vector2) -> void:
@@ -1458,23 +1700,29 @@ func _layout_settings_menu() -> void:
 	var panel_size := Vector2(panel_width, panel_height)
 	var panel_position := Vector2((viewport_size.x - panel_size.x) * 0.5, (viewport_size.y - panel_size.y) * 0.45)
 	settings_panel_rect = Rect2(panel_position, panel_size)
-	var capsule_size := Vector2(260.0 * scale, 58.0 * scale)
+	var capsule_size := Vector2(260.0 * scale, 50.0 * scale)
 	var capsule_x: float = panel_position.x + (panel_size.x - capsule_size.x) * 0.5
-	var round_size := Vector2(62.0 * scale, 62.0 * scale)
-	var lang_top: float = panel_position.y + 114.0 * scale
-	var lang_step: float = 68.0 * scale
-	var volume_row_y: float = panel_position.y + 352.0 * scale
-	var back_size := Vector2(260.0 * scale, 66.0 * scale)
+	var round_size := Vector2(54.0 * scale, 54.0 * scale)
+	var lang_top: float = panel_position.y + 104.0 * scale
+	var lang_step: float = 54.0 * scale
+	var volume_row_y: float = panel_position.y + 294.0 * scale
+	var vibration_row_y: float = panel_position.y + 358.0 * scale
+	var back_size := Vector2(260.0 * scale, 64.0 * scale)
 	settings_buttons = {
 		"lang_en": Rect2(Vector2(capsule_x, lang_top), capsule_size),
 		"lang_zh": Rect2(Vector2(capsule_x, lang_top + lang_step), capsule_size),
 		"lang_zh_hant": Rect2(Vector2(capsule_x, lang_top + lang_step * 2.0), capsule_size),
-		"volume_down": Rect2(Vector2(panel_position.x + 90.0 * scale, volume_row_y), round_size),
-		"volume_up": Rect2(Vector2(panel_position.x + panel_size.x - 90.0 * scale - round_size.x, volume_row_y), round_size),
+		"volume_down": Rect2(Vector2(panel_position.x + 92.0 * scale, volume_row_y), round_size),
+		"volume_up": Rect2(Vector2(panel_position.x + panel_size.x - 92.0 * scale - round_size.x, volume_row_y), round_size),
+		"vibration": Rect2(Vector2(capsule_x, vibration_row_y), capsule_size),
 		"back": Rect2(Vector2(panel_position.x + (panel_size.x - back_size.x) * 0.5, panel_position.y + 422.0 * scale), back_size),
 	}
 
 func _show_start_menu() -> void:
+	if _refund_unused_paid_powerups() > 0:
+		_save_progress(current_level)
+	invalid_prompt_timer = 0.0
+	prompt_at_launcher = false
 	menu_active = true
 	settings_active = false
 	level_select_active = false
@@ -1507,7 +1755,9 @@ func _update_start_menu_labels() -> void:
 	if coin_label != null:
 		coin_label.text = ""
 	if prompt_label != null:
-		prompt_label.text = ""
+		if pending_refund_notice > 0:
+			_show_pending_refund()
+		prompt_label.text = invalid_prompt_text if invalid_prompt_timer > 0.0 else ""
 
 func _handle_start_menu_press(position: Vector2) -> void:
 	if start_menu_buttons.is_empty():
@@ -1538,6 +1788,7 @@ func _handle_settings_press(position: Vector2) -> void:
 		_layout_settings_menu()
 	var volume_down_rect: Rect2 = settings_buttons.get("volume_down", Rect2())
 	var volume_up_rect: Rect2 = settings_buttons.get("volume_up", Rect2())
+	var vibration_rect: Rect2 = settings_buttons.get("vibration", Rect2())
 	var back_rect: Rect2 = settings_buttons.get("back", Rect2())
 	var lang_pressed := ""
 	for lang in ["en", "zh", "zh_hant"]:
@@ -1559,6 +1810,16 @@ func _handle_settings_press(position: Vector2) -> void:
 		_register_ui_press("settings_volume_up")
 		settings_volume = clampf(settings_volume + 0.25, 0.0, 1.0)
 		_apply_audio_settings()
+		_save_progress(current_level)
+		queue_redraw()
+	elif vibration_rect.has_point(position):
+		_register_ui_press("settings_vibration")
+		settings_vibration = not settings_vibration
+		if not settings_vibration:
+			shake_timer = 0.0
+			self.position = Vector2.ZERO
+		else:
+			_trigger_haptic("light")
 		_save_progress(current_level)
 		queue_redraw()
 	elif back_rect.has_point(position):
@@ -1666,8 +1927,7 @@ func _powerup_help_for_id(help_id: String) -> Dictionary:
 				"title": "COLOR BOMB",
 				"lines": [
 					"Pick a visible color slot.",
-					"All targets of that color lose 1 HP.",
-					"Mixed-color bombs unlock on mix levels.",
+					"Destroys every target of that color.",
 				],
 			}
 		"crystal":
@@ -1713,6 +1973,8 @@ func _powerup_help_for_id(help_id: String) -> Dictionary:
 	return {}
 
 func _show_powerup_help(help_id: String, pending_id: String) -> void:
+	_clear_drag()
+	_clear_powerup_touch()
 	var help := _powerup_help_for_id(help_id)
 	if help.is_empty():
 		return
@@ -1818,20 +2080,22 @@ func _start_level_complete_panel() -> void:
 	_clear_level_complete_panel()
 	_layout_level_complete_panel()
 
+func _complete_panel_base_rect(viewport_size: Vector2) -> Rect2:
+	var scale := minf(viewport_size.x / 540.0, viewport_size.y / 960.0)
+	var margin := 22.0 * scale
+	var panel_width := minf(480.0 * scale, viewport_size.x - margin * 2.0)
+	var panel_height := panel_width * COMPLETE_PANEL_ASPECT
+	if panel_height > viewport_size.y - margin * 2.0:
+		panel_height = viewport_size.y - margin * 2.0
+		panel_width = panel_height / COMPLETE_PANEL_ASPECT
+	var panel_position := Vector2((viewport_size.x - panel_width) * 0.5, (viewport_size.y - panel_height) * 0.5)
+	return Rect2(panel_position, Vector2(panel_width, panel_height))
+
 func _layout_level_complete_panel() -> void:
 	if not level_complete:
 		level_complete_panel_rect = Rect2()
 		return
-	var viewport_size := get_viewport_rect().size
-	var scale = minf(viewport_size.x / 540.0, viewport_size.y / 960.0)
-	var margin = 22.0 * scale
-	var panel_width = minf(COMPLETE_PANEL_WIDTH * scale, viewport_size.x - margin * 2.0)
-	var panel_height = panel_width * COMPLETE_PANEL_ASPECT
-	if panel_height > viewport_size.y - margin * 2.0:
-		panel_height = viewport_size.y - margin * 2.0
-		panel_width = panel_height / COMPLETE_PANEL_ASPECT
-	var panel_position = Vector2((viewport_size.x - panel_width) * 0.5, (viewport_size.y - panel_height) * 0.5)
-	level_complete_panel_rect = Rect2(panel_position, Vector2(panel_width, panel_height))
+	level_complete_panel_rect = _complete_panel_base_rect(get_viewport_rect().size)
 
 func _layout_level_intro_dialog() -> void:
 	if not level_intro_active:
@@ -1901,6 +2165,7 @@ func _layout_powerup_help_dialog() -> void:
 	powerup_help_cancel_rect = Rect2(Vector2(buttons_left + ok_size.x + button_gap, buttons_y), ok_size)
 
 func _layout_level_failed_dialog() -> void:
+	level_failed_buy_rect = Rect2()
 	if not level_failed:
 		level_failed_dialog_rect = Rect2()
 		level_failed_ok_rect = Rect2()
@@ -1916,8 +2181,16 @@ func _layout_level_failed_dialog() -> void:
 	var dialog_position = Vector2((viewport_size.x - dialog_width) * 0.5, (viewport_size.y - dialog_height) * 0.5)
 	level_failed_dialog_rect = Rect2(dialog_position, Vector2(dialog_width, dialog_height))
 	var ok_size := Vector2(INTRO_OK_WIDTH * scale, INTRO_OK_HEIGHT * scale)
+	var button_y: float = dialog_position.y + dialog_height * TUTORIAL_INNER_Y1 - ok_size.y - 10.0 * scale
+	if coin_count >= _extra_shot_cost():
+		var gap: float = 14.0 * scale
+		ok_size.x = minf(ok_size.x, (dialog_width * 0.86 - gap) * 0.5)
+		var left: float = dialog_position.x + (dialog_width - 2.0 * ok_size.x - gap) * 0.5
+		level_failed_ok_rect = Rect2(Vector2(left, button_y), ok_size)
+		level_failed_buy_rect = Rect2(Vector2(left + ok_size.x + gap, button_y), ok_size)
+		return
 	level_failed_ok_rect = Rect2(
-		Vector2(dialog_position.x + (dialog_width - ok_size.x) * 0.5, dialog_position.y + dialog_height * TUTORIAL_INNER_Y1 - ok_size.y - 10.0 * scale),
+		Vector2(dialog_position.x + (dialog_width - ok_size.x) * 0.5, button_y),
 		ok_size
 	)
 
@@ -1957,7 +2230,13 @@ func _position_prompt_label(centered: bool) -> void:
 		prompt_label.size = Vector2(arena.size.x - 24.0 * scale, 40.0 * scale)
 
 func _start_level() -> void:
+	_flush_pending_progress_save()
 	menu_active = false
+	play_accumulator = 0.0
+	play_clock = 0.0
+	draw_step_fraction = 1.0
+	_reset_level_fx_state()
+	_refund_unused_paid_powerups()
 	current_level = clampi(current_level, 1, LEVEL_TARGET_COUNTS.size())
 	_save_progress(current_level)
 	_play_bgm(_level_bgm_stream(current_level))
@@ -1965,9 +2244,7 @@ func _start_level() -> void:
 	balls.clear()
 	particles.clear()
 	_clear_floating_texts()
-	drag_active = false
-	drag_color = ""
-	active_touch_index = -1
+	_clear_drag()
 	tutorial_step = 0
 	level_complete = false
 	level_complete_pending = false
@@ -1979,6 +2256,8 @@ func _start_level() -> void:
 	_clear_powerup_confirm()
 	_clear_trial_end_dialog()
 	shots_used = 0
+	last_level_stars = 0
+	last_level_new_record = false
 	shot_limit = _base_shot_limit_for_level(current_level)
 	extra_shot_purchases = 0
 	armed_special_kind = ""
@@ -2035,7 +2314,7 @@ func _warm_up_effects() -> void:
 		for praise in praise_list:
 			warm_texts.append(String(praise))
 	var label := Label.new()
-	label.text = " ".join(warm_texts) + " +1-BOOMIX"
+	label.text = " ".join(warm_texts) + " +1-BOOMIXG LCKED轰轟！锁鎖定混色合体體"
 	label.add_theme_font_override("font", PIXEL_FONT)
 	label.add_theme_font_size_override("font_size", 46)
 	label.add_theme_constant_override("outline_size", 7)
@@ -2067,17 +2346,83 @@ func _start_next_level() -> void:
 	_save_progress(current_level)
 	_start_level()
 
-func _load_progress() -> void:
+func _read_progress_file(path: String) -> ConfigFile:
 	var config := ConfigFile.new()
-	var error := config.load(SAVE_PATH)
+	if config.load(path) != OK:
+		return null
+	if typeof(config.get_value("progress", "current_level", "")) != TYPE_INT:
+		return null
+	if typeof(config.get_value("progress", "coins", 0)) != TYPE_INT:
+		return null
+	if config.has_section("save_meta"):
+		var integrity := String(config.get_value("save_meta", "sha256", ""))
+		if config.get_value("save_meta", "version", 0) not in [1, SAVE_FORMAT_VERSION] or integrity.length() != 64:
+			return null
+		config.erase_section_key("save_meta", "sha256")
+		var matches := config.encode_to_text().sha256_text() == integrity
+		config.set_value("save_meta", "sha256", integrity)
+		if not matches:
+			return null
+	return config
+
+func _quarantine_progress_file(path: String) -> bool:
+	var archive := "%s.bad-%d-%d" % [path, int(Time.get_unix_time_from_system()), Time.get_ticks_usec()]
+	var error := DirAccess.rename_absolute(path, archive)
 	if error != OK:
+		push_error("Cannot preserve damaged POP'EM save %s: %s" % [path, error_string(error)])
+	return error == OK
+
+func _stage_progress_file(config: ConfigFile, temporary: String) -> bool:
+	var error := config.save(temporary)
+	if error != OK:
+		push_error("Cannot write POP'EM save %s: %s" % [temporary, error_string(error)])
+		return false
+	var check := _read_progress_file(temporary)
+	if check == null or check.encode_to_text() != config.encode_to_text():
+		push_error("POP'EM save could not be verified: " + temporary)
+		return false
+	return true
+
+func _replace_progress_file(temporary: String, path: String) -> bool:
+	var error := DirAccess.rename_absolute(temporary, path)
+	if error != OK:
+		push_error("Cannot replace POP'EM save %s: %s" % [path, error_string(error)])
+	return error == OK
+
+func _load_progress() -> void:
+	_flush_pending_progress_save()
+	best_shots.clear()
+	var config: ConfigFile
+	for candidate in [SAVE_PATH, SAVE_BACKUP_PATH]:
+		if not FileAccess.file_exists(candidate):
+			continue
+		config = _read_progress_file(candidate)
+		if config != null:
+			if candidate == SAVE_BACKUP_PATH:
+				push_warning("Recovered POP'EM progress from backup.")
+			break
+		if not _quarantine_progress_file(candidate):
+			progress_write_blocked = true
+			_notice_save_failure()
+	if config == null:
 		current_level = 1
+		highest_level = 1
+		coin_count = 0
+		settings_vibration = true
+		if settings_language == "en":
+			settings_language = _language_for_locale(OS.get_locale())
 		_apply_audio_settings()
 		return
 	var saved_level = int(config.get_value("progress", "current_level", 1))
 	current_level = clampi(saved_level, 1, LEVEL_TARGET_COUNTS.size())
 	highest_level = clampi(int(config.get_value("progress", "highest_level", current_level)), 1, LEVEL_TARGET_COUNTS.size())
 	highest_level = maxi(highest_level, current_level)
+	var records: Variant = config.get_value("progress", "best_shots", {})
+	if records is Dictionary:
+		for level in range(1, highest_level + 1):
+			var used: Variant = records.get(level)
+			if used is int and used >= 0:
+				best_shots[level] = used
 	coin_count = maxi(int(config.get_value("progress", "coins", 0)), 0)
 	aimer_charges = clampi(int(config.get_value("powerups", "aimer_charges", 0)), 0, AIMER_CHARGE_COUNT)
 	aimer_armed = aimer_charges > 0
@@ -2086,6 +2431,7 @@ func _load_progress() -> void:
 	if settings_language != "en" and settings_language != "zh" and settings_language != "zh_hant":
 		settings_language = "en"
 	settings_volume = clampf(float(config.get_value("settings", "volume", 1.0)), 0.0, 1.0)
+	settings_vibration = bool(config.get_value("settings", "vibration", true))
 	_apply_audio_settings()
 	freeze_stock = 0
 	crystal_stock = 0
@@ -2095,6 +2441,13 @@ func _load_progress() -> void:
 		powerup_help_seen[help_id] = bool(config.get_value("powerup_help", String(help_id), false))
 	for color_name in POWERUP_BOMB_COLOR_ORDER:
 		color_bomb_stock[color_name] = 0
+	var refund_value: Variant = config.get_value("powerups", "pending_refund_coins", 0)
+	if typeof(refund_value) == TYPE_INT and refund_value > 0:
+		armed_special_kind = ""
+		pending_color_bombs.clear()
+		coin_count += refund_value
+		pending_refund_notice += refund_value
+		_save_progress(current_level)
 
 func _settings_base_db() -> float:
 	var clamped_volume := clampf(settings_volume, 0.0, 1.0)
@@ -2102,6 +2455,8 @@ func _settings_base_db() -> float:
 
 func _apply_audio_settings() -> void:
 	var base_db := _settings_base_db()
+	_update_explosion_voice_gain()
+	_update_fx_voice_gain()
 	if audio_player != null:
 		audio_player.volume_db = base_db
 	if collision_audio_player != null:
@@ -2126,16 +2481,57 @@ func _apply_audio_settings() -> void:
 func _settings_volume_percent() -> int:
 	return int(round(clampf(settings_volume, 0.0, 1.0) * 100.0))
 
+func _notice_save_failure() -> void:
+	if not save_failure_shown:
+		save_failure_shown = true
+		save_failure_left = 4.0
+
+func _language_for_locale(locale: String) -> String:
+	var parts := locale.to_lower().replace("-", "_").split("_", false)
+	if parts.is_empty() or parts[0] != "zh":
+		return "en"
+	if "hant" in parts or "tw" in parts or "hk" in parts or "mo" in parts:
+		return "zh_hant"
+	return "zh"
+
+func _poll_pending_progress_save() -> void:
+	if not deferred_save_pending:
+		return
+	deferred_save_frames -= 1
+	if deferred_save_frames <= 0:
+		_flush_pending_progress_save()
+
+func _flush_pending_progress_save() -> void:
+	if not deferred_save_pending:
+		return
+	var level_to_save := deferred_save_level
+	deferred_save_pending = false
+	deferred_save_frames = 0
+	_save_progress(level_to_save)
+
 func _save_progress(level: int) -> void:
+	last_progress_write_ok = _try_save_progress(level)
+	if not last_progress_write_ok:
+		_notice_save_failure()
+
+func _try_save_progress(level: int) -> bool:
+	_flush_pending_progress_save()
+	if progress_write_blocked:
+		push_error("POP'EM save skipped because a damaged save could not be preserved.")
+		return false
 	var config := ConfigFile.new()
+	config.set_value("save_meta", "version", SAVE_FORMAT_VERSION)
 	highest_level = maxi(highest_level, clampi(level, 1, LEVEL_TARGET_COUNTS.size()))
 	config.set_value("progress", "current_level", clampi(level, 1, LEVEL_TARGET_COUNTS.size()))
 	config.set_value("progress", "highest_level", highest_level)
+	config.set_value("progress", "best_shots", best_shots)
 	config.set_value("progress", "coins", maxi(coin_count, 0))
 	config.set_value("settings", "language", settings_language)
 	config.set_value("settings", "volume", clampf(settings_volume, 0.0, 1.0))
+	config.set_value("settings", "vibration", settings_vibration)
 	config.set_value("powerups", "aimer_charges", maxi(aimer_charges, 0))
 	config.set_value("powerups", "furball_shot", 1 if furball_shot_armed else 0)
+	config.set_value("powerups", "pending_refund_coins", _unspent_paid_powerup_value())
 	config.set_value("powerups", "freeze", 0)
 	config.set_value("powerups", "crystal", 0)
 	config.set_value("powerups", "antimatter", 0)
@@ -2144,7 +2540,27 @@ func _save_progress(level: int) -> void:
 		config.set_value("powerup_help", String(help_id), bool(powerup_help_seen[help_id]))
 	for color_name in POWERUP_BOMB_COLOR_ORDER:
 		config.set_value("powerups", "bomb_%s" % color_name, 0)
-	config.save(SAVE_PATH)
+	config.set_value("save_meta", "sha256", config.encode_to_text().sha256_text())
+	# Keep the last verified generation until the new primary has been staged.
+	var temporary := SAVE_PATH + ".tmp"
+	if not _stage_progress_file(config, temporary):
+		return false
+	if FileAccess.file_exists(SAVE_PATH):
+		var previous := _read_progress_file(SAVE_PATH)
+		if previous == null:
+			if not _quarantine_progress_file(SAVE_PATH):
+				progress_write_blocked = true
+				return false
+		else:
+			var backup_temporary := SAVE_BACKUP_PATH + ".tmp"
+			if not _stage_progress_file(previous, backup_temporary) or not _replace_progress_file(backup_temporary, SAVE_BACKUP_PATH):
+				return false
+	if _replace_progress_file(temporary, SAVE_PATH):
+		return true
+	# Direct write can truncate the primary. Require a readable backup first.
+	if not FileAccess.file_exists(SAVE_BACKUP_PATH) or _read_progress_file(SAVE_BACKUP_PATH) == null:
+		return false
+	return _stage_progress_file(config, SAVE_PATH)
 
 func _spawn_level_targets() -> void:
 	var target_count: int = LEVEL_TARGET_COUNTS[current_level - 1]
@@ -2221,7 +2637,7 @@ func _spawn_tutorial_targets() -> void:
 		_spawn_target_ball(color_name, spawn_positions[index], index)
 
 func _spawn_target_ball(color_name: String, position: Vector2, target_index := 0) -> void:
-	var speed = BASE_SPEED * TARGET_SPEED_MULTIPLIER * float(rng.randi_range(1, 3))
+	var speed := BASE_SPEED * TARGET_SPEED_MULTIPLIER * rng.randf_range(1.5, 2.5)
 	var angle = deg_to_rad(rng.randf_range(0.0, 45.0))
 	var side := -1.0 if rng.randi_range(0, 1) == 0 else 1.0
 	var velocity = Vector2(sin(angle) * side, cos(angle)).normalized() * speed
@@ -2244,6 +2660,7 @@ func _initial_target_hp(target_index: int) -> int:
 	return 2 if target_index % 2 == 0 else 1
 
 func _begin_drag(position: Vector2) -> void:
+	_clear_drag_mix_lock()
 	var selected_color := _button_color_at(position)
 	if selected_color == "":
 		return
@@ -2295,18 +2712,21 @@ func _release_drag(position: Vector2) -> void:
 		_launch_color(color_name, tension, launch_direction)
 
 func _clear_drag() -> void:
-	active_touch_index = -1
+	drag_pointer = NO_POINTER
 	if charging_player != null and charging_player.playing:
 		charging_player.stop()
 	drag_active = false
 	drag_color = ""
 	drag_position = Vector2.ZERO
 	drag_raw_position = Vector2.ZERO
+	_clear_drag_mix_lock()
+	mix_touch_drags.clear()
+	_clear_powerup_touch()
+
+func _clear_drag_mix_lock() -> void:
 	drag_mix_locked = false
 	drag_mix_first_color = ""
 	drag_mix_result_color = ""
-	mix_touch_drags.clear()
-	_clear_powerup_touch()
 
 func _drag_gesture_is_horizontal() -> bool:
 	var anchor_color := drag_mix_first_color if drag_mix_locked else drag_color
@@ -2393,7 +2813,7 @@ func _release_mix_touch(touch_index: int, position: Vector2) -> void:
 	var color_name := String(entry.get("color", ""))
 	entry["position"] = _drag_preview_position_for_color(position, color_name)
 	entry["released"] = true
-	entry["release_time"] = _now_seconds()
+	entry["release_time"] = play_clock
 	mix_touch_drags[touch_index] = entry
 	if _is_mixed_launch_special(armed_special_kind) and mix_touch_drags.size() == 1:
 		_launch_single_special_from_mix_touch(entry)
@@ -2490,7 +2910,7 @@ func _mix_active_color_count(color_name: String) -> int:
 func _expire_pending_mix_releases() -> void:
 	if mix_touch_drags.is_empty():
 		return
-	var now := _now_seconds()
+	var now := play_clock
 	var has_released := false
 	var all_released := true
 	var oldest_release := now
@@ -2602,6 +3022,9 @@ func _spawn_launcher_ball(color_name: String, launch_speed: float, launch_direct
 		launcher_ball.speed = launch_speed * FULL_CHARGE_BURST_MULTIPLIER
 		launcher_ball.velocity = launch_direction.normalized() * launcher_ball.speed
 		_create_full_charge_muzzle(spawn_position, launch_direction.normalized(), color_name)
+	else:
+		_create_normal_launch_muzzle(spawn_position, launch_direction.normalized(), color_name)
+		_play_fx_sound("launch_pop")
 	if furball_shot_armed:
 		furball_shot_armed = false
 		launcher_ball.is_furball = true
@@ -2790,6 +3213,8 @@ func _step_balls(delta: float) -> void:
 	_step_cap_flips(delta)
 	_update_missile_flight_audio()
 	for ball in balls:
+		ball.previous_position = ball.position
+		ball.previous_spin = ball.spin_angle
 		if ball.swallow_timer >= 0.0:
 			continue
 		_step_wall_recolor_cooldown(ball, delta)
@@ -2818,7 +3243,7 @@ func _step_balls(delta: float) -> void:
 	_step_swallowed_balls(delta)
 	_resolve_black_hole_collisions()
 	_enforce_launcher_color_caps()
-	_resolve_ball_collisions()
+	_resolve_ball_collisions(true)
 	_expire_spent_launcher_balls()
 
 func _step_black_hole(delta: float) -> void:
@@ -3148,11 +3573,11 @@ func _play_wall_bounce_sound(intensity: float) -> void:
 		return
 	wall_sound_timer = WALL_SOUND_MIN_INTERVAL
 	var strength = clampf(intensity, 0.0, 1.0)
-	var bell_frequency = rng.randf_range(1180.0, 1290.0)
+	var bell_frequency = audio_rng.randf_range(1180.0, 1290.0)
 	var volume = lerpf(0.16, 0.32, strength)
 	for frame in range(frames):
 		var t = float(frame) / float(AUDIO_MIX_RATE)
-		var snap = rng.randf_range(-1.0, 1.0) * exp(-t * 520.0) * 0.55
+		var snap = audio_rng.randf_range(-1.0, 1.0) * exp(-t * 520.0) * 0.55
 		var bell = sin(TAU * bell_frequency * t) * exp(-t * 22.0) * 0.62
 		bell += sin(TAU * bell_frequency * 2.32 * t) * exp(-t * 34.0) * 0.40
 		bell += sin(TAU * bell_frequency * 3.86 * t) * exp(-t * 52.0) * 0.24
@@ -3178,7 +3603,7 @@ func _play_swallow_sound() -> void:
 		phase += TAU * sweep_frequency / AUDIO_MIX_RATE
 		var wobble = 1.0 + 0.22 * sin(TAU * 13.0 * t)
 		var body = sin(phase * wobble) * 0.55
-		var whoosh = rng.randf_range(-1.0, 1.0) * (1.0 - progress) * 0.28
+		var whoosh = audio_rng.randf_range(-1.0, 1.0) * (1.0 - progress) * 0.28
 		var rumble = sin(TAU * 46.0 * t) * progress * 0.35
 		var envelope = minf(t / 0.02, 1.0) * (1.0 - pow(progress, 3.0))
 		var sample = clampf((body + whoosh + rumble) * envelope * 0.6, -1.0, 1.0)
@@ -3252,13 +3677,15 @@ func _step_cap_flips(delta: float) -> void:
 			current = maxf(target, current - delta / 0.20)
 		cap_openness[color_name] = current
 
-func _resolve_ball_collisions() -> void:
+func _resolve_ball_collisions(sweep := false) -> void:
 	var removed := {}
 
 	for i in range(balls.size()):
 		if removed.has(i):
 			continue
 		for j in range(i + 1, balls.size()):
+			if removed.has(i):
+				break
 			if removed.has(j):
 				continue
 
@@ -3267,10 +3694,19 @@ func _resolve_ball_collisions() -> void:
 			if a.swallow_timer >= 0.0 or b.swallow_timer >= 0.0:
 				continue
 			var delta = b.position - a.position
-			var distance = delta.length()
+			var distance_sq: float = delta.length_squared()
 			var min_distance = a.radius + b.radius
-			if distance > min_distance:
-				continue
+			if distance_sq > min_distance * min_distance:
+				if not sweep or a.is_target == b.is_target or _should_ignore_missile_collision(a, b):
+					continue
+				var time_of_contact := _swept_ball_contact(a, b, min_distance, delta)
+				if time_of_contact < 0.0:
+					continue
+				a.position = a.previous_position.lerp(a.position, time_of_contact)
+				b.position = b.previous_position.lerp(b.position, time_of_contact)
+				delta = b.position - a.position
+				distance_sq = delta.length_squared()
+			var distance := sqrt(distance_sq)
 
 			if _can_mix_launcher_pair(a, b):
 				var mix_position = (a.position + b.position) * 0.5
@@ -3318,6 +3754,20 @@ func _resolve_ball_collisions() -> void:
 	_enforce_launcher_color_caps()
 	_check_level_complete()
 
+func _swept_ball_contact(a: GameBall, b: GameBall, min_distance: float, end_delta: Vector2) -> float:
+	var from := b.previous_position - a.previous_position
+	var motion := end_delta - from
+	var approach := from.dot(motion)
+	var motion_sq := motion.length_squared()
+	var gap := from.length_squared() - min_distance * min_distance
+	if gap <= 0.0 or approach >= 0.0 or motion_sq < 0.0001:
+		return -1.0
+	var discriminant := approach * approach - motion_sq * gap
+	if discriminant < 0.0:
+		return -1.0
+	var contact := gap / (-approach + sqrt(discriminant))
+	return contact if contact <= 1.0 else -1.0
+
 func _furball_hits_target(a: GameBall, b: GameBall) -> bool:
 	if a.is_target == b.is_target:
 		return false
@@ -3350,12 +3800,12 @@ func _resolve_spike_hit(a: GameBall, b: GameBall, index_a: int, index_b: int, im
 	target_ball.spike_count = maxi(target_ball.spike_count - 1, 0)
 	if launcher_ball.special_kind == "crystal":
 		launcher_ball.collision_count += 1
-		_create_explosion(impact_position, launcher_ball.color_name)
+		_create_spike_deflect_fx(impact_position, target_ball, launcher_ball)
 		_crystal_absorb_impact(launcher_ball, launcher_index, removed)
 		if not removed.has(launcher_index):
 			_separate_surviving_launcher_from_target(launcher_ball, target_ball)
 		return
-	_create_explosion(impact_position, launcher_ball.color_name)
+	_create_spike_deflect_fx(impact_position, target_ball, launcher_ball)
 	removed[launcher_index] = true
 
 func _crystal_absorb_impact(crystal_ball: GameBall, crystal_index: int, removed: Dictionary) -> void:
@@ -3478,7 +3928,7 @@ func _clamp_ball_inside_arena(ball: GameBall) -> void:
 
 func _create_mix_feedback(position: Vector2, color_name: String) -> void:
 	var base_color: Color = COLOR_VALUES[color_name]
-	_spawn_hp_change_text("MIX", position, base_color.lightened(0.18))
+	_spawn_hp_change_text(_t("MIX"), position, base_color.lightened(0.18))
 	for index in range(14):
 		var angle = rng.randf_range(0.0, TAU)
 		var speed = rng.randf_range(80.0, 220.0)
@@ -3488,7 +3938,7 @@ func _create_mix_feedback(position: Vector2, color_name: String) -> void:
 
 func _create_merge_feedback(position: Vector2, color_name: String) -> void:
 	var base_color: Color = COLOR_VALUES[color_name]
-	_spawn_hp_change_text("BIG", position, base_color.lightened(0.16))
+	_spawn_hp_change_text(_t("BIG"), position, base_color.lightened(0.16))
 	for index in range(16):
 		var angle = rng.randf_range(0.0, TAU)
 		var speed = rng.randf_range(80.0, 210.0)
@@ -3514,7 +3964,7 @@ func _resolve_launcher_target_hit(a: GameBall, b: GameBall, a_index: int, b_inde
 			target_ball.hp = 0
 		if target_ball.hp <= 0:
 			removed[target_index] = true
-			_create_explosion(impact_position, target_ball.color_name)
+			_resolve_target_pop_fx(impact_position, target_ball.color_name, removed)
 		_crystal_absorb_impact(launcher_ball, launcher_index, removed)
 		if not removed.has(launcher_index):
 			_separate_surviving_launcher_from_target(launcher_ball, target_ball)
@@ -3525,8 +3975,9 @@ func _resolve_launcher_target_hit(a: GameBall, b: GameBall, a_index: int, b_inde
 		if target_ball.hp <= 0:
 			removed[launcher_index] = true
 			removed[target_index] = true
-			_create_explosion(impact_position, target_ball.color_name)
+			_resolve_target_pop_fx(impact_position, target_ball.color_name, removed)
 			return
+		_trigger_damage_survived_fx(target_ball, launcher_ball, impact_position)
 		launcher_ball.collision_count += 1
 		if _ball_speed_decays(launcher_ball):
 			launcher_ball.speed *= PLAYER_BALL_BOUNCE_RESTITUTION
@@ -3537,13 +3988,15 @@ func _resolve_launcher_target_hit(a: GameBall, b: GameBall, a_index: int, b_inde
 
 	removed[launcher_index] = true
 	removed[target_index] = true
-	_create_explosion(impact_position, target_ball.color_name)
+	_resolve_target_pop_fx(impact_position, target_ball.color_name, removed)
 
 func _resolve_missile_impact(launcher_ball: GameBall, target_ball: GameBall, launcher_index: int, target_index: int, _impact_position: Vector2, removed: Dictionary) -> void:
 	var explosion_position := target_ball.position
 	removed[launcher_index] = true
 	removed[target_index] = true
 	_create_missile_explosion(explosion_position, target_ball.color_name)
+	var splash_kills := 0
+	var splash_kill_list: Array = []
 	for index in range(balls.size()):
 		if index == launcher_index or index == target_index or removed.has(index):
 			continue
@@ -3555,7 +4008,21 @@ func _resolve_missile_impact(launcher_ball: GameBall, target_ball: GameBall, lau
 		_damage_target_ball(ball, ball.position)
 		if ball.hp <= 0:
 			removed[index] = true
-			_create_explosion(ball.position, ball.color_name)
+			splash_kills += 1
+			splash_kill_list.append([ball.position, ball.color_name])
+		else:
+			ball.hit_flash_timer = 0.095
+			ball.hit_punch_timer = 0.14
+			var push: Vector2 = ball.position - explosion_position
+			ball.hit_recoil = (Vector2.UP if push.length_squared() < 0.001 else push.normalized()) * 5.0
+	for entry in splash_kill_list:
+		_create_splash_kill_pop(entry[0], entry[1])
+	_spawn_non_overlapping_popup(_t("BOOM!"), explosion_position, Color("#ff9f24"), 30, removed)
+	if splash_kills > 0:
+		_play_fx_sound("missile_accent")
+	if _remaining_targets_after(removed) == 0 and not _any_furball_alive():
+		_play_fx_sound("finale_chord")
+		finale_confetti_timer = 0.92
 
 func _separate_surviving_launcher_from_target(launcher_ball: GameBall, target_ball: GameBall) -> void:
 	var delta = launcher_ball.position - target_ball.position
@@ -3564,9 +4031,11 @@ func _separate_surviving_launcher_from_target(launcher_ball: GameBall, target_ba
 	launcher_ball.velocity = launcher_ball.velocity.bounce(normal)
 	_keep_ball_speed(launcher_ball)
 
-func _damage_target_ball(target_ball: GameBall, impact_position: Vector2) -> void:
+func _damage_target_ball(target_ball: GameBall, _impact_position: Vector2) -> void:
 	target_ball.hp = maxi(target_ball.hp - 1, 0)
-	_spawn_hp_change_text("-1", impact_position, Color("#fffefd"))
+	# Only show red -1 when target survives; lethal hits skip -1 so praise text stays clean.
+	if target_ball.hp > 0:
+		_spawn_damage_text("-1", target_ball.position - Vector2(0.0, target_ball.radius + 14.0), Color("#ff4438"))
 
 func _level_has_wall_recolor() -> bool:
 	return current_level >= 6
@@ -3743,14 +4212,15 @@ func _draw_missile_locks() -> void:
 		var line_width := maxf(2.0, target.radius * 0.13)
 		for sx in [-1.0, 1.0]:
 			for sy in [-1.0, 1.0]:
-				var corner: Vector2 = target.position + Vector2(half * sx, half * sy)
+				var corner: Vector2 = _render_ball_position(target) + Vector2(half * sx, half * sy)
 				draw_line(corner, corner + Vector2(-arm * sx, 0.0), bracket_color, line_width, true)
 				draw_line(corner, corner + Vector2(0.0, -arm * sy), bracket_color, line_width, true)
 		var font_size := int(maxf(10.0, target.radius * 0.5))
-		var text_y: float = target.position.y + font_size * 0.36
+		var text_y: float = _render_ball_position(target).y + font_size * 0.36
 		var text_alpha := 1.0 if blink else 0.4
-		draw_string_outline(PIXEL_FONT, Vector2(target.position.x - half, text_y), "LOCKED", HORIZONTAL_ALIGNMENT_CENTER, half * 2.0, font_size, int(maxf(2.0, font_size * 0.18)), Color(0.05, 0.05, 0.05, text_alpha))
-		draw_string(PIXEL_FONT, Vector2(target.position.x - half, text_y), "LOCKED", HORIZONTAL_ALIGNMENT_CENTER, half * 2.0, font_size, Color(1.0, 1.0, 1.0, text_alpha))
+		var locked_text := _t("LOCKED")
+		draw_string_outline(PIXEL_FONT, Vector2(_render_ball_position(target).x - half, text_y), locked_text, HORIZONTAL_ALIGNMENT_CENTER, half * 2.0, font_size, int(maxf(2.0, font_size * 0.18)), Color(0.05, 0.05, 0.05, text_alpha))
+		draw_string(PIXEL_FONT, Vector2(_render_ball_position(target).x - half, text_y), locked_text, HORIZONTAL_ALIGNMENT_CENTER, half * 2.0, font_size, Color(1.0, 1.0, 1.0, text_alpha))
 
 func _create_full_charge_muzzle(position: Vector2, direction: Vector2, color_name: String) -> void:
 	var base_color: Color = COLOR_VALUES.get(color_name, Color.WHITE)
@@ -3913,6 +4383,10 @@ func _bounce_different_colors(a: GameBall, b: GameBall, delta: Vector2, distance
 
 	if _should_play_ball_collision_sound(a, b):
 		_play_collision_sound(_ball_collision_intensity(a, b))
+	if a.is_target != b.is_target:
+		var contact := a.position + normal * a.radius
+		var target_b := a if a.is_target else b
+		_create_mismatch_deflect_fx(contact, normal, target_b)
 	if not a.is_target:
 		_register_launcher_collision(a)
 	if not b.is_target:
@@ -3968,21 +4442,42 @@ func _keep_ball_speed(ball: GameBall) -> void:
 		ball.velocity = ball.velocity.normalized() * ball.speed
 
 func _step_particles(delta: float) -> void:
+	var fixed_step := delta == PLAY_STEP
 	for index in range(particles.size() - 1, -1, -1):
 		var particle = particles[index]
+		if particle.visual_delay > 0.0:
+			particle.visual_delay = maxf(particle.visual_delay - delta, 0.0)
+			particle.previous_position = particle.position
+			continue
 		particle.life -= delta
 		if particle.life <= 0.0:
 			particles.remove_at(index)
 			continue
-		particle.position += particle.velocity * delta
-		if particle.kind == "spark":
-			particle.velocity *= 0.90
-			particle.velocity.y += 1250.0 * delta
+		particle.previous_position = particle.position
+		var damping := 0.94
+		var acceleration := 0.0
+		if particle.kind == "broken_spike":
+			particle.angle += particle.spin * delta
+			damping = 0.96
+			acceleration = 480.0
+		elif particle.kind == "spark" or particle.kind == "px_spark":
+			damping = 0.90
+			acceleration = 1250.0
 		elif particle.kind == "ember":
-			particle.velocity *= 0.96
-			particle.velocity.y += 620.0 * delta
-		else:
-			particle.velocity *= 0.94
+			damping = 0.96
+			acceleration = 620.0
+		elif particle.kind == "px_pop":
+			damping = 0.92
+		if fixed_step:
+			particle.position += particle.velocity * delta
+			particle.velocity *= damping
+			particle.velocity.y += acceleration * delta
+			continue
+		var decay := pow(damping, delta / PLAY_STEP)
+		var terminal := Vector2(0.0, acceleration * PLAY_STEP / (1.0 - damping))
+		var motion_factor := PLAY_STEP * (1.0 - decay) / (1.0 - damping)
+		particle.position += terminal * delta + (particle.velocity - terminal) * motion_factor
+		particle.velocity = terminal + (particle.velocity - terminal) * decay
 
 func _step_floating_texts(delta: float) -> void:
 	for index in range(floating_texts.size() - 1, -1, -1):
@@ -4035,33 +4530,50 @@ func _create_explosion(position: Vector2, color_name: String) -> void:
 	particles.append(BurstParticle.new(position, Vector2.ZERO, Color(1.0, 0.98, 0.88, 0.95), 62.0, "flash", 0.13))
 	particles.append(BurstParticle.new(position, Vector2.ZERO, Color(1.0, 1.0, 1.0, 0.9), 46.0, "ring", 0.28))
 
+func _vivid_target_color(color_name: String) -> Color:
+	if color_name == "yellow":
+		return Color("#ffc400")
+	return COLOR_VALUES.get(color_name, Color("#ff8f2a"))
+
 func _create_missile_explosion(position: Vector2, color_name: String) -> void:
 	_play_sfx(SFX_MISSILE_EXPLOSION_STREAM)
-	_create_explosion(position, color_name)
-	_spawn_hp_change_text("BOOM", position, Color("#ffae3d"))
-	for index in range(36):
-		var angle = rng.randf_range(0.0, TAU)
-		var speed = rng.randf_range(140.0, 560.0)
-		var particle_color = Color("#ff8f2a").lerp(Color.WHITE, rng.randf_range(0.0, 0.45))
-		particle_color.a = rng.randf_range(0.75, 0.95)
-		particles.append(BurstParticle.new(position, Vector2.RIGHT.rotated(angle) * speed, particle_color, rng.randf_range(4.0, 12.0), "puff", rng.randf_range(0.5, 1.1)))
-	for index in range(18):
-		var ember_angle = rng.randf_range(0.0, TAU)
-		var ember_speed = rng.randf_range(180.0, 520.0)
-		var ember_color := Color("#ffd27a").lerp(Color("#ff5a1f"), rng.randf_range(0.0, 1.0))
-		particles.append(BurstParticle.new(position, Vector2.RIGHT.rotated(ember_angle) * ember_speed, ember_color, rng.randf_range(2.2, 4.6), "ember", rng.randf_range(0.7, 1.3)))
-	for index in range(24):
-		var spark_angle = rng.randf_range(0.0, TAU)
-		var spark_speed = rng.randf_range(320.0, 820.0)
-		particles.append(BurstParticle.new(position, Vector2.RIGHT.rotated(spark_angle) * spark_speed, Color("#fff1c9"), rng.randf_range(1.4, 3.0), "spark", rng.randf_range(0.3, 0.6)))
-	particles.append(BurstParticle.new(position, Vector2.ZERO, Color(1.0, 0.85, 0.55, 0.95), MISSILE_BLAST_RADIUS * 0.55, "flash", 0.16))
-	particles.append(BurstParticle.new(position, Vector2.ZERO, Color(1.0, 0.65, 0.30, 0.55), MISSILE_BLAST_RADIUS * 1.0, "flash", 0.30))
+	var base_color := _vivid_target_color(color_name)
+	_trigger_hitstop(0.052)
+	particles.append(BurstParticle.new(position, Vector2.ZERO, Color("#ff7b14"), MISSILE_BLAST_RADIUS, "px_ring", 0.36, true, 0.0, 0.0, 0.052))
+	particles.append(BurstParticle.new(position, Vector2.ZERO, Color("#ffd43b"), MISSILE_BLAST_RADIUS * 0.62, "px_ring", 0.24, true, 0.0, 0.0, 0.052))
+	particles.append(BurstParticle.new(position, Vector2.ZERO, Color(1.0, 0.68, 0.22, 0.42), MISSILE_BLAST_RADIUS * 0.44, "flash", 0.16, true, 0.0, 0.0, 0.052))
+	var debris_budget := mini(34, maxi(0, MISSILE_PARTICLE_CAP - particles.size()))
+	for i in range(debris_budget):
+		var angle := fx_rng.randf_range(0.0, TAU)
+		var spd := fx_rng.randf_range(170.0, 480.0)
+		var col := base_color if i % 3 == 0 else (Color("#ff4a1c") if i % 3 == 1 else Color("#ffba1a"))
+		particles.append(BurstParticle.new(position, Vector2.RIGHT.rotated(angle) * spd, col, fx_rng.randf_range(5.0, 8.8), "px_pop", fx_rng.randf_range(0.34, 0.42), true, 0.0, 0.0, 0.052))
+	var spark_budget := mini(18, maxi(0, MISSILE_PARTICLE_CAP - particles.size()))
+	for i in range(spark_budget):
+		var angle := fx_rng.randf_range(0.0, TAU)
+		var spd := fx_rng.randf_range(340.0, 780.0)
+		var col := Color("#ffaa1d") if i % 2 == 0 else Color("#ff5e1a")
+		particles.append(BurstParticle.new(position, Vector2.RIGHT.rotated(angle) * spd, col, fx_rng.randf_range(2.0, 3.4), "px_spark", fx_rng.randf_range(0.22, 0.34), true, 0.0, 0.0, 0.052))
+	_trigger_shake(4.5, 0.15)
+	_trigger_haptic("heavy")
 
-func _play_explosion_sound(color_name: String) -> void:
-	var playback = audio_player.get_stream_playback() as AudioStreamGeneratorPlayback
-	if playback == null:
-		return
+func _create_splash_kill_pop(pos: Vector2, color_name: String) -> void:
+	var base_color := _vivid_target_color(color_name)
+	if particles.size() < MISSILE_PARTICLE_CAP:
+		particles.append(BurstParticle.new(pos, Vector2.ZERO, base_color, 52.0, "px_ring", 0.26, true, 0.0, 0.0, 0.052))
+	var debris_budget := mini(24, maxi(0, MISSILE_PARTICLE_CAP - particles.size()))
+	for i in range(debris_budget):
+		var angle := fx_rng.randf_range(0.0, TAU)
+		var spd := fx_rng.randf_range(135.0, 390.0)
+		var col := base_color if i % 4 != 0 else base_color.lightened(0.18)
+		particles.append(BurstParticle.new(pos, Vector2.RIGHT.rotated(angle) * spd, col, fx_rng.randf_range(4.8, 8.2), "px_pop", fx_rng.randf_range(0.34, 0.42), true, 0.0, 0.0, 0.052))
+	var spark_budget := mini(4, maxi(0, MISSILE_PARTICLE_CAP - particles.size()))
+	for _i in range(spark_budget):
+		var angle := fx_rng.randf_range(0.0, TAU)
+		var spd := fx_rng.randf_range(280.0, 560.0)
+		particles.append(BurstParticle.new(pos, Vector2.RIGHT.rotated(angle) * spd, base_color.lightened(0.12), fx_rng.randf_range(1.8, 2.8), "px_spark", fx_rng.randf_range(0.20, 0.30), true, 0.0, 0.0, 0.052))
 
+func _build_explosion_wave(color_name: String, noise_seed: int) -> AudioStreamWAV:
 	var frequency := 220.0
 	if color_name == "yellow":
 		frequency = 330.0
@@ -4076,16 +4588,53 @@ func _play_explosion_sound(color_name: String) -> void:
 
 	# bubble-pop: sharp noise snap + downward pitch chirp, louder than the old tone
 	var pop_frequency := frequency * 2.9
-	var frames = mini(int(AUDIO_MIX_RATE * 0.16), playback.get_frames_available())
+	var frames := int(AUDIO_MIX_RATE * 0.16)
+	var pcm := PackedByteArray()
+	pcm.resize(frames * 2)
+	var noise := RandomNumberGenerator.new()
+	noise.seed = noise_seed
 	var chirp_phase := 0.0
 	for frame in range(frames):
 		var t = float(frame) / float(AUDIO_MIX_RATE)
 		var chirp_frequency = pop_frequency * exp(-t * 13.0) + 110.0
 		chirp_phase += TAU * chirp_frequency / float(AUDIO_MIX_RATE)
 		var body = sin(chirp_phase) * exp(-t * 24.0) * 0.78
-		var snap = rng.randf_range(-1.0, 1.0) * exp(-t * 140.0) * 0.6
+		var snap = noise.randf_range(-1.0, 1.0) * exp(-t * 140.0) * 0.6
 		var sample = clampf(body + snap, -1.0, 1.0) * 0.92
-		playback.push_frame(Vector2(sample, sample))
+		pcm.encode_s16(frame * 2, roundi(sample * 32767.0))
+	var wave := AudioStreamWAV.new()
+	wave.format = AudioStreamWAV.FORMAT_16_BITS
+	wave.mix_rate = AUDIO_MIX_RATE
+	wave.data = pcm
+	return wave
+
+func _play_explosion_sound(color_name: String) -> void:
+	if explosion_voices.is_empty():
+		return
+	var index := next_explosion_voice
+	for offset in range(explosion_voices.size()):
+		var candidate := (next_explosion_voice + offset) % explosion_voices.size()
+		if not explosion_voices[candidate].playing:
+			index = candidate
+			break
+	next_explosion_voice = (index + 1) % explosion_voices.size()
+	var voice := explosion_voices[index]
+	voice.stream = explosion_waves.get(color_name, explosion_waves["red"])
+	voice.play()
+	_update_explosion_voice_gain()
+
+func _update_explosion_voice_gain() -> void:
+	var active := 0
+	for voice in explosion_voices:
+		if voice.playing:
+			active += 1
+	if active == 0:
+		return
+	# Sum of peak gains stays at or below one even when five waveforms align.
+	var gain := _settings_base_db() - linear_to_db(float(active))
+	for voice in explosion_voices:
+		if voice.playing:
+			voice.volume_db = gain
 
 func _should_play_ball_collision_sound(_a: GameBall, _b: GameBall) -> bool:
 	return true
@@ -4095,23 +4644,7 @@ func _ball_collision_intensity(a: GameBall, b: GameBall) -> float:
 	return clampf(relative_speed / (LAUNCH_MAX_SPEED * 1.25), 0.32, 1.0)
 
 func _play_coin_chime(step: int) -> void:
-	if audio_player == null:
-		return
-	var playback = audio_player.get_stream_playback() as AudioStreamGeneratorPlayback
-	if playback == null:
-		return
-	var frames = mini(int(AUDIO_MIX_RATE * COIN_CHIME_DURATION), playback.get_frames_available())
-	if frames <= 64:
-		return
-	var pitch_step := float(step % 9)
-	var frequency := 880.0 * pow(2.0, pitch_step / 12.0)
-	for frame in range(frames):
-		var t = float(frame) / float(AUDIO_MIX_RATE)
-		var progress = clampf(t / COIN_CHIME_DURATION, 0.0, 1.0)
-		var envelope = pow(1.0 - progress, 1.8)
-		var tone = sin(TAU * frequency * t) * 0.82 + sin(TAU * frequency * 2.0 * t) * 0.18
-		var sample = tone * envelope * 0.18
-		playback.push_frame(Vector2(sample, sample))
+	_play_fx_sound("coin_chime_%d" % posmod(step, COIN_CHIME_PITCH_COUNT))
 
 func _play_collision_sound(intensity: float) -> void:
 	if collision_audio_player == null or collision_sound_timer > 0.0:
@@ -4124,13 +4657,13 @@ func _play_collision_sound(intensity: float) -> void:
 		return
 	collision_sound_timer = COLLISION_SOUND_MIN_INTERVAL
 	var strength = clampf(intensity, 0.0, 1.0)
-	var knock_frequency = rng.randf_range(820.0, 980.0)
-	var knock_overtone = knock_frequency * rng.randf_range(1.85, 2.05)
-	var ping_frequency = rng.randf_range(3100.0, 3700.0)
+	var knock_frequency = audio_rng.randf_range(820.0, 980.0)
+	var knock_overtone = knock_frequency * audio_rng.randf_range(1.85, 2.05)
+	var ping_frequency = audio_rng.randf_range(3100.0, 3700.0)
 	var volume = lerpf(0.24, 0.46, strength)
 	for frame in range(frames):
 		var t = float(frame) / float(AUDIO_MIX_RATE)
-		var snap = rng.randf_range(-1.0, 1.0) * exp(-t * 420.0) * 0.9
+		var snap = audio_rng.randf_range(-1.0, 1.0) * exp(-t * 420.0) * 0.9
 		var knock = sin(TAU * knock_frequency * t) * exp(-t * 62.0) * 0.85
 		knock += sin(TAU * knock_overtone * t) * exp(-t * 95.0) * 0.45
 		var ping = sin(TAU * ping_frequency * t) * exp(-t * 130.0) * 0.30
@@ -4160,10 +4693,7 @@ func _check_level_failed() -> void:
 		return
 	if shots_used < shot_limit:
 		return
-	if _has_active_launcher_balls():
-		return
-	# Paid attacks still in flight must resolve before the failure dialog pauses play.
-	if not pending_color_bombs.is_empty():
+	if not pending_color_bombs.is_empty() or _has_active_launcher_balls():
 		return
 	level_failed = true
 	_clear_drag()
@@ -4194,24 +4724,50 @@ func _check_level_complete() -> void:
 	level_complete_pending = true
 	level_complete_delay_timer = LEVEL_COMPLETE_DELAY_SECONDS
 
-func _finalize_level_complete() -> void:
+func _stars_for_shots(level: int, used: int) -> int:
+	var cutoffs: Array = STAR_SHOT_LIMITS[level - 1]
+	if used <= cutoffs[0]:
+		return 3
+	return 2 if used <= cutoffs[1] else 1
+
+func _level_stars(level: int) -> int:
+	if best_shots.has(level):
+		return _stars_for_shots(level, best_shots[level])
+	# Legacy saves only prove clears before the highest unlocked level.
+	return 1 if level < highest_level else 0
+
+func _finalize_level_complete(save_now := false, play_music := true) -> void:
 	level_complete_pending = false
+	position = Vector2.ZERO
 	if level_complete:
 		return
+	_refund_unused_paid_powerups()
 	_clear_remaining_launcher_balls()
 	level_complete = true
 	_clear_drag()
 	_position_prompt_label(false)
 	_award_level_coins()
+	last_level_stars = _stars_for_shots(current_level, shots_used)
+	last_level_new_record = not best_shots.has(current_level) or shots_used < best_shots[current_level]
+	if last_level_new_record:
+		best_shots[current_level] = shots_used
 	_start_level_complete_panel()
-	if victory_player != null:
+	if victory_player != null and play_music:
 		victory_fade_timer = 0.0
 		victory_player.volume_db = _settings_base_db() + MUSIC_BASE_DB_OFFSET
 		victory_player.play()
 	if music_player != null:
 		music_player.stop()
 	var next_saved_level := current_level + 1 if current_level < LEVEL_TARGET_COUNTS.size() else 1
-	_save_progress(next_saved_level)
+	_flush_pending_progress_save()
+	if not save_now and is_processing():
+		# Let the panel draw before saving with the regular main-thread writer.
+		highest_level = maxi(highest_level, next_saved_level)
+		deferred_save_pending = true
+		deferred_save_frames = 2
+		deferred_save_level = next_saved_level
+	else:
+		_save_progress(next_saved_level)
 	prompt_label.text = ""
 
 func _clear_remaining_launcher_balls() -> void:
@@ -4324,6 +4880,8 @@ func _update_prompt() -> void:
 		return
 	_position_prompt_label(false)
 	prompt_at_launcher = false
+	if pending_refund_notice > 0:
+		_show_pending_refund()
 	if invalid_prompt_timer > 0.0:
 		prompt_label.text = invalid_prompt_text
 		return
@@ -4431,8 +4989,14 @@ func _handle_powerup_press(position: Vector2) -> bool:
 		return false
 	return _handle_powerup_tap(powerup_id, position)
 
+func _bomb_unavailable(slot_id: String) -> bool:
+	return slot_id.begins_with("bomb_") and _target_count_for_color(slot_id.substr(5)) == 0
+
 func _handle_powerup_tap(powerup_id: String, position: Vector2) -> bool:
 	if _is_powerup_input_locked():
+		return true
+	if _bomb_unavailable(powerup_id):
+		_pulse_prompt(_t("No %s targets.") % _color_word(powerup_id.substr(5)))
 		return true
 	if _is_duplicate_powerup_press(powerup_id, position):
 		return true
@@ -4482,10 +5046,29 @@ func _cancel_armed_special() -> void:
 	armed_special_kind = ""
 	coin_count += refund
 	_save_progress(current_level)
-	_pulse_prompt(_t("%s cancelled - $%d back.") % [_special_word(special_kind), refund])
+	_pulse_prompt(_t("%s cancelled - %d coins back.") % [_special_word(special_kind), refund])
 	queue_redraw()
 
+func _unspent_paid_powerup_value() -> int:
+	return _powerup_cost_for_id(armed_special_kind) + pending_color_bombs.size() * COLOR_BOMB_COST
+
+func _refund_unused_paid_powerups() -> int:
+	var refund := _unspent_paid_powerup_value()
+	armed_special_kind = ""
+	pending_color_bombs.clear()
+	coin_count += refund
+	pending_refund_notice += refund
+	return refund
+
+func _show_pending_refund() -> void:
+	var item := "道具" if _is_zh_lang() else "Power-ups"
+	_pulse_prompt(_t("%s cancelled - %d coins back.") % [item, pending_refund_notice])
+	invalid_prompt_timer = 2.0
+	pending_refund_notice = 0
+
 func _show_powerup_confirm(powerup_id: String) -> void:
+	_clear_drag()
+	_clear_powerup_touch()
 	powerup_confirm_active = true
 	powerup_confirm_id = powerup_id
 	_layout_powerup_confirm_dialog()
@@ -4629,20 +5212,32 @@ func _activate_or_buy_color_bomb(color_name: String) -> void:
 	if not _pay_powerup_cost(COLOR_BOMB_COST):
 		return
 	pending_color_bombs.append({"color": color_name, "timer": COLOR_BOMB_DELAY})
+	_save_progress(current_level)
+	if not last_progress_write_ok:
+		pending_color_bombs.pop_back()
+		coin_count += COLOR_BOMB_COST
+		return
 	_trigger_powerup_flash("bomb_%s" % color_name)
 	_pulse_prompt(_t("%s bomb incoming!") % _color_word(color_name))
 
 func _step_pending_bombs(delta: float) -> void:
 	if pending_color_bombs.is_empty():
 		return
-	var remaining := []
-	for entry in pending_color_bombs:
+	var index := 0
+	while index < pending_color_bombs.size():
+		var entry: Dictionary = pending_color_bombs[index]
 		entry["timer"] = float(entry["timer"]) - delta
 		if float(entry["timer"]) <= 0.0:
-			_use_color_bomb(String(entry["color"]))
+			pending_color_bombs.remove_at(index)
+			var color_name := String(entry["color"])
+			if _target_count_for_color(color_name) <= 0:
+				coin_count += COLOR_BOMB_COST
+				pending_refund_notice += COLOR_BOMB_COST
+				_save_progress(current_level)
+			else:
+				_use_color_bomb(color_name)
 		else:
-			remaining.append(entry)
-	pending_color_bombs = remaining
+			index += 1
 
 func _use_color_bomb(color_name: String) -> void:
 	var destroyed := _target_count_for_color(color_name)
@@ -4691,6 +5286,10 @@ func _arm_paid_special(special_kind: String, cost: int) -> void:
 		return
 	armed_special_kind = special_kind
 	_save_progress(current_level)
+	if not last_progress_write_ok:
+		armed_special_kind = ""
+		coin_count += cost
+		return
 	_pulse_prompt(_t("Pull a color to fire %s.") % _special_word(special_kind))
 
 func _pay_powerup_cost(cost: int) -> bool:
@@ -4705,10 +5304,13 @@ func _trigger_powerup_flash(powerup_id: String) -> void:
 	powerup_flash_timer = POWERUP_FLASH_SECONDS
 	powerup_ripple[powerup_id] = POWERUP_RIPPLE_SECONDS
 
+func _prompt_tag_text() -> String:
+	if save_failure_left > 0.0:
+		return _t("Progress not saved. Check storage space.")
+	return prompt_label.text if prompt_label != null else ""
+
 func _draw_prompt_tag() -> void:
-	if menu_active or prompt_label == null:
-		return
-	var text: String = prompt_label.text
+	var text := _prompt_tag_text()
 	if text == "":
 		return
 	var viewport_size := get_viewport_rect().size
@@ -4721,7 +5323,7 @@ func _draw_prompt_tag() -> void:
 	var text_width: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
 	var tag_size := Vector2(text_width + 30.0 * scale, font_size * 1.75)
 	var tag_y: float = arena.position.y + 18.0 * scale
-	if prompt_at_launcher:
+	if prompt_at_launcher and save_failure_left <= 0.0:
 		tag_y = arena.end.y + 20.0 * scale
 	var tag_rect := Rect2(Vector2((viewport_size.x - tag_size.x) * 0.5, tag_y), tag_size)
 	draw_style_box(_powerup_tag_style_box(), tag_rect)
@@ -4854,7 +5456,8 @@ func _draw_powerup_slot(slot_id: String, fill_color: Color, title: String, cost:
 	var frozen := slot_id == "freeze" and target_freeze_timer > 0.0
 	if charging:
 		_draw_powerup_charging_aura(rect, fill_color)
-	draw_texture_rect(CARD_TEXTURE, rect.grow(2.0), false)
+	var disabled := _bomb_unavailable(slot_id)
+	draw_texture_rect(CARD_TEXTURE, rect.grow(2.0), false, Color("#808691") if disabled else Color.WHITE)
 	var icon_texture: Texture2D = null
 	var icon_modulate := Color.WHITE
 	if slot_id.begins_with("bomb_"):
@@ -4872,6 +5475,8 @@ func _draw_powerup_slot(slot_id: String, fill_color: Color, title: String, cost:
 		var icon_size := Vector2(icon_texture.get_size())
 		var fit := minf(icon_area.size.x / maxf(icon_size.x, 1.0), icon_area.size.y / maxf(icon_size.y, 1.0))
 		var icon_draw_size := icon_size * fit
+		if disabled:
+			icon_modulate = Color(0.75, 0.75, 0.75, 0.55)
 		draw_texture_rect(icon_texture, Rect2(icon_area.position + (icon_area.size - icon_draw_size) * 0.5, icon_draw_size), false, icon_modulate)
 	elif slot_id == "furball":
 		var furball_center := rect.position + Vector2(rect.size.x * 0.5, rect.size.y * 0.44)
@@ -4884,16 +5489,39 @@ func _draw_powerup_slot(slot_id: String, fill_color: Color, title: String, cost:
 	var tag_size := Vector2(tag_text_width + rect.size.x * 0.16, tag_font * 1.55)
 	var tag_rect := Rect2(Vector2(rect.position.x + (rect.size.x - tag_size.x) * 0.5, rect.position.y - tag_size.y * 0.30), tag_size)
 	draw_style_box(_powerup_tag_style_box(), tag_rect)
-	draw_string(font, Vector2(tag_rect.position.x, tag_rect.position.y + tag_size.y * 0.5 + tag_font * 0.36), title, HORIZONTAL_ALIGNMENT_CENTER, tag_size.x, tag_font, Color("#f3e9cf"))
+	draw_string(font, Vector2(tag_rect.position.x, tag_rect.position.y + tag_size.y * 0.5 + tag_font * 0.36), title, HORIZONTAL_ALIGNMENT_CENTER, tag_size.x, tag_font, Color("#b7bcc3") if disabled else Color("#f3e9cf"))
 	var footer_size := int(maxf(10.0, rect.size.y * 0.19))
 	var footer_y = rect.position.y + rect.size.y * 0.84
+	var show_price := not (active and active_text != "")
 	var footer_text := _powerup_slot_footer(cost, active, active_text)
 	if slot_id == "furball" and (furball_shot_armed or _any_furball_alive()):
 		footer_text = _furball_status_text()
+		show_price = false
 	if slot_id == "aimer" and aimer_charges > 0:
 		footer_text = "x%d" % aimer_charges
-	draw_string_outline(font, Vector2(rect.position.x, footer_y), footer_text, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, footer_size, int(maxf(3.0, footer_size * 0.18)), Color("#3a1a02"))
-	draw_string(font, Vector2(rect.position.x, footer_y), footer_text, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, footer_size, Color("#ffb300"))
+		show_price = false
+	if show_price:
+		var coin_r: float = maxf(4.5, float(footer_size) * 0.36)
+		var coin_gap: float = maxf(3.0, float(footer_size) * 0.22)
+		var max_w: float = rect.size.x * 0.72
+		while footer_size > 8 and (coin_r * 2.0 + coin_gap + font.get_string_size(footer_text, HORIZONTAL_ALIGNMENT_LEFT, -1, footer_size).x) > max_w:
+			footer_size -= 1
+			coin_r = maxf(4.5, float(footer_size) * 0.36)
+			coin_gap = maxf(3.0, float(footer_size) * 0.22)
+		var num_w: float = font.get_string_size(footer_text, HORIZONTAL_ALIGNMENT_LEFT, -1, footer_size).x
+		var group_w: float = coin_r * 2.0 + coin_gap + num_w
+		var group_x: float = rect.position.x + (rect.size.x - group_w) * 0.5
+		var coin_cy: float = footer_y - float(footer_size) * 0.35
+		_draw_coin_icon(Vector2(group_x + coin_r, coin_cy), coin_r, 1.0)
+		var num_x: float = group_x + coin_r * 2.0 + coin_gap
+		draw_string_outline(font, Vector2(num_x, footer_y), footer_text, HORIZONTAL_ALIGNMENT_LEFT, num_w + 8.0, footer_size, int(maxf(3.0, footer_size * 0.18)), Color("#3a1a02"))
+		draw_string(font, Vector2(num_x, footer_y), footer_text, HORIZONTAL_ALIGNMENT_LEFT, num_w + 8.0, footer_size, Color("#ffb300"))
+	else:
+		draw_string_outline(font, Vector2(rect.position.x, footer_y), footer_text, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, footer_size, int(maxf(3.0, footer_size * 0.18)), Color("#3a1a02"))
+		draw_string(font, Vector2(rect.position.x, footer_y), footer_text, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, footer_size, Color("#ffb300"))
+	if disabled:
+		draw_rect(rect, Color(0.24, 0.26, 0.30, 0.50))
+		return
 	if charging:
 		_draw_powerup_charging_flames(rect, fill_color)
 	if frozen:
@@ -4997,13 +5625,134 @@ func _furball_status_text() -> String:
 func _powerup_slot_footer(cost: int, active: bool, active_text := "") -> String:
 	if active and active_text != "":
 		return active_text
-	return "$%d" % cost
+	return "%d" % cost
 
 static func _make_pixel_font_bold() -> FontVariation:
 	var bold := FontVariation.new()
 	bold.base_font = PIXEL_FONT
 	bold.variation_embolden = 1.2
 	return bold
+
+func _animated_clear_rect() -> Rect2:
+	var pop := 0.94 + 0.06 * clampf(level_complete_anim_time / 0.18, 0.0, 1.0)
+	var size := level_complete_panel_rect.size * pop
+	return Rect2(level_complete_panel_rect.get_center() - size * 0.5, size)
+
+func _complete_panel_inner_rect(panel_rect: Rect2) -> Rect2:
+	return Rect2(
+		panel_rect.position + panel_rect.size * Vector2(COMPLETE_INNER_X0, COMPLETE_INNER_Y0),
+		panel_rect.size * Vector2(COMPLETE_INNER_X1 - COMPLETE_INNER_X0, COMPLETE_INNER_Y1 - COMPLETE_INNER_Y0)
+	)
+
+func _complete_replay_rect_for(panel_rect: Rect2) -> Rect2:
+	var size := panel_rect.size * Vector2(0.36, 0.085)
+	var center := panel_rect.position + panel_rect.size * Vector2(0.5, COMPLETE_INNER_Y0 + (COMPLETE_INNER_Y1 - COMPLETE_INNER_Y0) * 0.85)
+	return Rect2(center - size * 0.5, size)
+
+func _complete_replay_rect() -> Rect2:
+	# Draw and hit-test the same animated rectangle, including the first frame.
+	return _complete_replay_rect_for(_animated_clear_rect())
+
+func _confirm_button_font_metrics(rect: Rect2, text: String) -> Dictionary:
+	var texture_size := Vector2(CONFIRM_BUTTON_TEXTURE.get_size())
+	var fit := minf(rect.size.x / maxf(texture_size.x, 1.0), rect.size.y / maxf(texture_size.y, 1.0))
+	var draw_size := texture_size * fit
+	var glass_width: float = draw_size.x * 0.52
+	var font_size := int(maxf(18.0, draw_size.y * 0.36))
+	while font_size > 12 and PIXEL_FONT.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > glass_width - 8.0:
+		font_size -= 1
+	return {
+		"font_size": font_size,
+		"outline_size": int(maxf(3.0, draw_size.y * 0.07)),
+	}
+
+func _draw_rating(center: Vector2, radius: float, earned: int, animate: bool) -> void:
+	for i in range(3):
+		var at := center + Vector2((i - 1) * radius * 2.65, 0.0)
+		_draw_hud_star_icon(at, radius, Color("#595367"))
+		if i >= earned:
+			continue
+		var factor := 1.0
+		if animate:
+			var t := clampf((level_complete_anim_time - 0.10 - i * 0.14) / 0.24, 0.0, 1.0)
+			if t <= 0.0:
+				continue
+			factor = 1.0 + (t - 1.0) * (t - 1.0) * (2.7 * t - 1.0)
+		_draw_hud_star_icon(at, radius * factor)
+
+func _draw_clear_line(inner: Rect2, baseline: float, text: String, size: int, tint: Color, fit_width: float = -1.0) -> void:
+	var max_width: float = (fit_width if fit_width > 0.0 else inner.size.x) - 4.0
+	while size > 10 and PIXEL_FONT.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > max_width:
+		size -= 1
+	draw_string(PIXEL_FONT, inner.position + Vector2(0, inner.size.y * baseline), text, HORIZONTAL_ALIGNMENT_CENTER, inner.size.x, size, tint)
+
+func _draw_level_complete_prewarm(viewport_size: Vector2) -> void:
+	if not level_complete_pending or level_complete_delay_timer > 0.84:
+		return
+	var target_key := "%s|%dx%d" % [settings_language, int(viewport_size.x), int(viewport_size.y)]
+	if level_complete_prewarm_key == target_key:
+		return
+	if level_complete_prewarm_step < 0 or level_complete_prewarm_step > 7:
+		level_complete_prewarm_step = 0
+	var scale := minf(viewport_size.x / 540.0, viewport_size.y / 960.0)
+	var base_rect := _complete_panel_base_rect(viewport_size)
+	var steady_inner := _complete_panel_inner_rect(base_rect)
+	var font := PIXEL_FONT
+	var pos := Vector2(8.0, 48.0)
+	var tint := Color(1.0, 1.0, 1.0, 0.02)
+	var title_text := _t("LEVEL CLEAR!")
+	var title_size := int(maxf(24.0, 34.0 * scale))
+	while title_size > 18 and font.get_string_size(title_text, HORIZONTAL_ALIGNMENT_LEFT, -1, title_size).x > steady_inner.size.x - 8.0:
+		title_size -= 1
+	var title_outline := int(maxf(4.0, 6.0 * scale))
+	match level_complete_prewarm_step:
+		0:
+			draw_texture_rect(COMPLETE_PANEL_TEXTURE, Rect2(Vector2.ZERO, Vector2(1.0, 1.0)), false, tint)
+			draw_texture_rect(CONFIRM_BUTTON_TEXTURE, Rect2(Vector2(1.0, 0.0), Vector2(1.0, 1.0)), false, tint)
+			draw_string(font, pos, title_text, HORIZONTAL_ALIGNMENT_LEFT, -1, title_size, tint)
+		1:
+			var half := maxi(1, title_text.length() / 2)
+			draw_string_outline(font, pos, title_text.substr(0, half), HORIZONTAL_ALIGNMENT_LEFT, -1, title_size, title_outline, tint)
+		2:
+			var half := maxi(1, title_text.length() / 2)
+			draw_string_outline(font, pos, title_text.substr(half), HORIZONTAL_ALIGNMENT_LEFT, -1, title_size, title_outline, tint)
+		3:
+			var result_text := (_t("Shots %d · Best %d") % [0, 0]) + "0123456789"
+			var best_size := int(21.0 * scale)
+			while best_size > 10 and font.get_string_size(_t("Shots %d · Best %d") % [shots_used, best_shots.get(current_level, shots_used)], HORIZONTAL_ALIGNMENT_LEFT, -1, best_size).x > steady_inner.size.x - 4.0:
+				best_size -= 1
+			draw_string(font, pos, result_text, HORIZONTAL_ALIGNMENT_LEFT, -1, best_size, tint)
+			var new_best_text := _t("NEW BEST!")
+			var new_best_size := int(19.0 * scale)
+			while new_best_size > 10 and font.get_string_size(new_best_text, HORIZONTAL_ALIGNMENT_LEFT, -1, new_best_size).x > steady_inner.size.x - 4.0:
+				new_best_size -= 1
+			draw_string(font, pos, new_best_text, HORIZONTAL_ALIGNMENT_LEFT, -1, new_best_size, tint)
+		4:
+			var row_font := int(maxf(15.0, 21.0 * scale))
+			var row_chars := _t("BASE") + _t("PERFECT") + _t("SHOTS LEFT") + _t("COINS") + "+x/0123456789"
+			draw_string(font, pos, row_chars, HORIZONTAL_ALIGNMENT_LEFT, -1, row_font, tint)
+		5:
+			var balance_font := int(maxf(17.0, 22.0 * scale))
+			var balance_text := _t("BALANCE ") + "0123456789"
+			var sample_segments := [[_t("BALANCE "), false], [str(maxi(coin_count, 999)), true]]
+			while balance_font > 12 and _segments_width(font, sample_segments, balance_font) > steady_inner.size.x - 8.0:
+				balance_font -= 1
+			draw_string(font, pos, balance_text, HORIZONTAL_ALIGNMENT_LEFT, -1, balance_font, tint)
+		6:
+			var replay_text := _t("REPLAY")
+			var replay_metrics := _confirm_button_font_metrics(_complete_replay_rect_for(base_rect), replay_text)
+			draw_string_outline(font, pos, replay_text, HORIZONTAL_ALIGNMENT_LEFT, -1, int(replay_metrics["font_size"]), int(replay_metrics["outline_size"]), tint)
+			draw_string(font, pos, replay_text, HORIZONTAL_ALIGNMENT_LEFT, -1, int(replay_metrics["font_size"]), tint)
+		7:
+			var action_text := _level_complete_action_text()
+			var action_font := int(maxf(15.0, 18.0 * scale))
+			while action_font > 12 and pixel_font_bold.get_string_size(action_text, HORIZONTAL_ALIGNMENT_LEFT, -1, action_font).x > steady_inner.size.x - 8.0:
+				action_font -= 1
+			draw_string(pixel_font_bold, pos, action_text, HORIZONTAL_ALIGNMENT_LEFT, -1, action_font, tint)
+			level_complete_prewarm_key = target_key
+			level_complete_prewarm_step = 0
+			return
+	level_complete_prewarm_step += 1
 
 func _draw_level_complete_panel() -> void:
 	if not level_complete:
@@ -5013,33 +5762,34 @@ func _draw_level_complete_panel() -> void:
 	var viewport_size := get_viewport_rect().size
 	var scale = minf(viewport_size.x / 540.0, viewport_size.y / 960.0)
 	var overlay_rect := Rect2(Vector2.ZERO, viewport_size)
-	var base_rect := level_complete_panel_rect
-	var pop = 0.94 + 0.06 * clampf(level_complete_anim_time / 0.18, 0.0, 1.0)
-	var rect := Rect2(base_rect.position + base_rect.size * (1.0 - pop) * 0.5, base_rect.size * pop)
+	var rect := _animated_clear_rect()
 	var font := PIXEL_FONT
 	draw_rect(overlay_rect, Color(0.0, 0.0, 0.0, 0.38))
 	_draw_complete_panel_sparkles(rect, scale)
 	draw_texture_rect(COMPLETE_PANEL_TEXTURE, rect, false)
-	var inner := Rect2(
-		rect.position + rect.size * Vector2(COMPLETE_INNER_X0, COMPLETE_INNER_Y0),
-		rect.size * Vector2(COMPLETE_INNER_X1 - COMPLETE_INNER_X0, COMPLETE_INNER_Y1 - COMPLETE_INNER_Y0)
-	)
+	var inner := _complete_panel_inner_rect(rect)
+	var steady_inner := _complete_panel_inner_rect(level_complete_panel_rect)
 	var title_size := int(maxf(24.0, 34.0 * scale))
-	while title_size > 18 and font.get_string_size(_t("LEVEL CLEAR!"), HORIZONTAL_ALIGNMENT_LEFT, -1, title_size).x > inner.size.x - 8.0:
+	while title_size > 18 and font.get_string_size(_t("LEVEL CLEAR!"), HORIZONTAL_ALIGNMENT_LEFT, -1, title_size).x > steady_inner.size.x - 8.0:
 		title_size -= 1
-	var title_y: float = inner.position.y + inner.size.y * 0.10
+	var title_y: float = inner.position.y + inner.size.y * 0.085
 	draw_string_outline(font, Vector2(inner.position.x, title_y), _t("LEVEL CLEAR!"), HORIZONTAL_ALIGNMENT_CENTER, inner.size.x, title_size, int(maxf(4.0, 6.0 * scale)), Color("#1c1206"))
 	draw_string(font, Vector2(inner.position.x, title_y), _t("LEVEL CLEAR!"), HORIZONTAL_ALIGNMENT_CENTER, inner.size.x, title_size, Color("#f5d36a"))
+	_draw_rating(inner.position + inner.size * Vector2(0.5, 0.17), inner.size.y * 0.051, last_level_stars, true)
+	var result := _t("Shots %d · Best %d") % [shots_used, best_shots.get(current_level, shots_used)]
+	_draw_clear_line(inner, 0.275 if last_level_new_record else 0.30, result, int(21 * scale), Color("#fff2c8"), steady_inner.size.x)
+	if last_level_new_record:
+		_draw_clear_line(inner, 0.336, _t("NEW BEST!"), int(19 * scale), Color("#65f2c8"), steady_inner.size.x)
 	var displayed_perfect := _displayed_level_complete_perfect_hits()
 	var displayed_shots := _displayed_level_complete_remaining_shots()
 	var displayed_perfect_bonus := _animated_level_complete_count(last_level_perfect_bonus, COMPLETE_PERFECT_COUNT_DELAY, COMPLETE_PERFECT_COUNT_SECONDS, true)
 	var displayed_shot_bonus := _animated_level_complete_count(last_level_shot_bonus, COMPLETE_SHOT_COUNT_DELAY, COMPLETE_SHOT_COUNT_SECONDS, true)
 	var displayed_reward := _displayed_level_complete_coin_reward()
-	var row_font := int(maxf(18.0, 24.0 * scale))
-	_draw_complete_reward_row(font, inner, inner.position.y + inner.size.y * 0.24, row_font, _t("BASE"), "", "+%d" % last_level_base_reward, Color("#f3e9cf"))
-	_draw_complete_reward_row(font, inner, inner.position.y + inner.size.y * 0.35, row_font, _t("PERFECT"), "x%d/%d" % [displayed_perfect, level_perfect_hits], "+%d" % displayed_perfect_bonus, Color("#7fd0f5"))
-	_draw_complete_reward_row(font, inner, inner.position.y + inner.size.y * 0.46, row_font, _t("SHOTS LEFT"), "%d/%d" % [displayed_shots, last_level_remaining_shots], "+%d" % displayed_shot_bonus, Color("#8fe6b0"))
-	var total_y: float = inner.position.y + inner.size.y * 0.60
+	var row_font := int(maxf(15.0, 21.0 * scale))
+	_draw_complete_reward_row(font, inner, inner.position.y + inner.size.y * 0.42, row_font, _t("BASE"), "", "+%d" % last_level_base_reward, Color("#f3e9cf"), steady_inner.size.x)
+	_draw_complete_reward_row(font, inner, inner.position.y + inner.size.y * 0.50, row_font, _t("PERFECT"), "x%d/%d" % [displayed_perfect, level_perfect_hits], "+%d" % displayed_perfect_bonus, Color("#7fd0f5"), steady_inner.size.x)
+	_draw_complete_reward_row(font, inner, inner.position.y + inner.size.y * 0.58, row_font, _t("SHOTS LEFT"), "%d/%d" % [displayed_shots, last_level_remaining_shots], "+%d" % displayed_shot_bonus, Color("#8fe6b0"), steady_inner.size.x)
+	var total_y: float = inner.position.y + inner.size.y * 0.672
 	var coins_label := _t("COINS")
 	var coins_label_width: float = font.get_string_size(coins_label, HORIZONTAL_ALIGNMENT_LEFT, -1, row_font).x
 	draw_string(font, Vector2(inner.position.x, total_y), coins_label, HORIZONTAL_ALIGNMENT_LEFT, inner.size.x * 0.45, row_font, Color("#f3e9cf"))
@@ -5047,23 +5797,27 @@ func _draw_level_complete_panel() -> void:
 	draw_string(font, Vector2(inner.position.x, total_y), "+%d" % displayed_reward, HORIZONTAL_ALIGNMENT_RIGHT, inner.size.x, row_font, Color("#ffd27a"))
 	var balance_font := int(maxf(17.0, 22.0 * scale))
 	var balance_segments := [[_t("BALANCE "), false], [str(_displayed_level_complete_coin_total()), true]]
-	while balance_font > 12 and _segments_width(font, balance_segments, balance_font) > inner.size.x - 8.0:
+	while balance_font > 12 and _segments_width(font, balance_segments, balance_font) > steady_inner.size.x - 8.0:
 		balance_font -= 1
 	var balance_x: float = inner.position.x + (inner.size.x - _segments_width(font, balance_segments, balance_font)) * 0.5
-	_draw_text_segments(font, Vector2(balance_x, inner.position.y + inner.size.y * 0.74), balance_segments, balance_font)
+	_draw_text_segments(font, Vector2(balance_x, inner.position.y + inner.size.y * 0.752), balance_segments, balance_font)
+	var replay_text := _t("REPLAY")
+	var replay_metrics := _confirm_button_font_metrics(_complete_replay_rect_for(level_complete_panel_rect), replay_text)
+	_draw_confirm_button(_complete_replay_rect(), replay_text, int(replay_metrics["font_size"]), int(replay_metrics["outline_size"]))
 	var pulse = 0.72 + 0.28 * abs(sin(level_complete_anim_time * 3.2))
 	var action_text := _level_complete_action_text()
-	var action_font := int(maxf(17.0, 22.0 * scale))
-	while action_font > 12 and pixel_font_bold.get_string_size(action_text, HORIZONTAL_ALIGNMENT_LEFT, -1, action_font).x > inner.size.x - 8.0:
+	var action_font := int(maxf(15.0, 18.0 * scale))
+	while action_font > 12 and pixel_font_bold.get_string_size(action_text, HORIZONTAL_ALIGNMENT_LEFT, -1, action_font).x > steady_inner.size.x - 8.0:
 		action_font -= 1
-	draw_string(pixel_font_bold, Vector2(inner.position.x, inner.position.y + inner.size.y * 0.90), action_text, HORIZONTAL_ALIGNMENT_CENTER, inner.size.x, action_font, Color(0.95, 0.91, 0.81, pulse))
+	draw_string(pixel_font_bold, Vector2(inner.position.x, inner.position.y + inner.size.y * 0.976), action_text, HORIZONTAL_ALIGNMENT_CENTER, inner.size.x, action_font, Color(0.95, 0.91, 0.81, pulse))
 
-func _draw_complete_reward_row(font: Font, inner: Rect2, row_y: float, row_font: int, label: String, count_text: String, bonus_text: String, accent: Color) -> void:
+func _draw_complete_reward_row(font: Font, inner: Rect2, row_y: float, row_font: int, label: String, count_text: String, bonus_text: String, accent: Color, fit_width: float = -1.0) -> void:
+	var max_width: float = fit_width if fit_width > 0.0 else inner.size.x
 	var gap_total: float = 24.0 if count_text == "" else 48.0
 	var label_width: float = font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, row_font).x
 	var bonus_width: float = font.get_string_size(bonus_text, HORIZONTAL_ALIGNMENT_LEFT, -1, row_font).x
 	var count_width: float = font.get_string_size(count_text, HORIZONTAL_ALIGNMENT_LEFT, -1, row_font).x if count_text != "" else 0.0
-	while row_font > 12 and label_width + count_width + bonus_width + gap_total > inner.size.x:
+	while row_font > 12 and label_width + count_width + bonus_width + gap_total > max_width:
 		row_font -= 1
 		label_width = font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, row_font).x
 		bonus_width = font.get_string_size(bonus_text, HORIZONTAL_ALIGNMENT_LEFT, -1, row_font).x
@@ -5102,8 +5856,9 @@ func _draw_trial_end_dialog() -> void:
 		return
 	if trial_end_dialog_rect.size.x <= 0.0:
 		_layout_trial_end_dialog()
-	var lines := [_t("You've cleared the POP'EM! demo. Thank you for playing!"), _t("The full version is coming soon. Stay tuned!")]
-	_draw_info_dialog(trial_end_dialog_rect, trial_end_ok_rect, _t("DEMO COMPLETE!"), lines, "trial_end_ok", "", COMPLETE_PANEL_TEXTURE, COMPLETE_INNER_X0, COMPLETE_INNER_X1, COMPLETE_INNER_Y0)
+	var total_levels := LEVEL_TARGET_COUNTS.size()
+	var lines := [_t("All %d levels complete!") % total_levels, _t("Thanks for playing POP'EM!"), _t("You can replay any level from Select Level.")]
+	_draw_info_dialog(trial_end_dialog_rect, trial_end_ok_rect, _t("ALL CLEAR!"), lines, "trial_end_ok", "", COMPLETE_PANEL_TEXTURE, COMPLETE_INNER_X0, COMPLETE_INNER_X1, COMPLETE_INNER_Y0)
 
 func _draw_powerup_help_dialog() -> void:
 	if not powerup_help_active:
@@ -5118,7 +5873,7 @@ func _draw_powerup_confirm_dialog() -> void:
 		return
 	if powerup_confirm_dialog_rect.size.x <= 0.0:
 		_layout_powerup_confirm_dialog()
-	var lines := [_t("Cost $%d") % _powerup_cost_for_id(powerup_confirm_id), _t("Use it now?")]
+	var lines := [_t("Cost %d coins") % _powerup_cost_for_id(powerup_confirm_id), _t("Use it now?")]
 	_draw_info_dialog(powerup_confirm_dialog_rect, powerup_confirm_ok_rect, _powerup_confirm_title(powerup_confirm_id), lines, "confirm_ok", _t("CONFIRM"))
 
 func _draw_level_failed_dialog() -> void:
@@ -5128,14 +5883,13 @@ func _draw_level_failed_dialog() -> void:
 		_layout_level_failed_dialog()
 	var cost := _extra_shot_cost()
 	var lines := []
-	var ok_text := ""
 	if coin_count >= cost:
-		lines = [_t("All shots are used up."), _t("Buy +%d shots for $%d") % [EXTRA_SHOTS_PER_BUY, cost], _t("and keep popping?")]
-		ok_text = _t("BUY +%d") % EXTRA_SHOTS_PER_BUY
+		lines = [_t("All shots are used up."), _t("Buy +%d shots for %d coins") % [EXTRA_SHOTS_PER_BUY, cost], _t("and keep popping?")]
 	else:
-		lines = [_t("All shots are used up."), _t("Extra shots cost $%d.") % cost, _t("Not enough coins - retry!")]
-		ok_text = _t("RETRY")
-	_draw_info_dialog(level_failed_dialog_rect, level_failed_ok_rect, _t("OUT OF SHOTS"), lines, "failed_ok", ok_text)
+		lines = [_t("All shots are used up."), _t("Extra shots cost %d coins.") % cost, _t("Not enough coins - retry!")]
+	_draw_info_dialog(level_failed_dialog_rect, level_failed_ok_rect, _t("OUT OF SHOTS"), lines, "failed_ok", _t("RETRY"))
+	if level_failed_buy_rect.has_area():
+		_draw_confirm_button(_ui_press_rect("failed_buy", level_failed_buy_rect), _t("BUY +%d") % EXTRA_SHOTS_PER_BUY)
 
 func _draw_info_dialog(rect: Rect2, ok_rect: Rect2, title: String, lines: Array, ok_id := "", ok_text := "", panel_texture: Texture2D = TUTORIAL_PANEL_TEXTURE, inner_x0 := TUTORIAL_INNER_X0, inner_x1 := TUTORIAL_INNER_X1, inner_y0 := TUTORIAL_INNER_Y0) -> void:
 	var viewport_size := get_viewport_rect().size
@@ -5173,7 +5927,7 @@ func _draw_info_dialog(rect: Rect2, ok_rect: Rect2, title: String, lines: Array,
 		line_y += line_gap
 	_draw_confirm_button(_ui_press_rect(ok_id, ok_rect), ok_text if ok_text != "" else _t("OK"))
 
-func _draw_confirm_button(rect: Rect2, text: String) -> void:
+func _draw_confirm_button(rect: Rect2, text: String, fixed_font_size: int = 0, fixed_outline_size: int = 0) -> void:
 	if rect.size.x <= 0.0:
 		return
 	var font := PIXEL_FONT
@@ -5184,11 +5938,14 @@ func _draw_confirm_button(rect: Rect2, text: String) -> void:
 	draw_texture_rect(CONFIRM_BUTTON_TEXTURE, capsule, false)
 	var glass_x: float = capsule.position.x + capsule.size.x * 0.24
 	var glass_width: float = capsule.size.x * 0.52
-	var font_size := int(maxf(18.0, capsule.size.y * 0.36))
-	while font_size > 12 and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > glass_width - 8.0:
-		font_size -= 1
+	var font_size := fixed_font_size
+	if font_size <= 0:
+		font_size = int(maxf(18.0, capsule.size.y * 0.36))
+		while font_size > 12 and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > glass_width - 8.0:
+			font_size -= 1
+	var outline_size := fixed_outline_size if fixed_outline_size > 0 else int(maxf(3.0, capsule.size.y * 0.07))
 	var text_y: float = capsule.position.y + capsule.size.y * 0.485 + font_size * 0.36
-	draw_string_outline(font, Vector2(glass_x, text_y), text, HORIZONTAL_ALIGNMENT_CENTER, glass_width, font_size, int(maxf(3.0, capsule.size.y * 0.07)), Color("#10300a"))
+	draw_string_outline(font, Vector2(glass_x, text_y), text, HORIZONTAL_ALIGNMENT_CENTER, glass_width, font_size, outline_size, Color("#10300a"))
 	draw_string(font, Vector2(glass_x, text_y), text, HORIZONTAL_ALIGNMENT_CENTER, glass_width, font_size, Color("#f4ffe8"))
 
 func _wrap_dialog_lines(font: Font, lines: Array, font_size: int, width: float) -> Array:
@@ -5221,6 +5978,10 @@ func _draw_start_menu() -> void:
 	var font := PIXEL_FONT
 	_draw_menu_background(viewport_size)
 	_draw_menu_star_twinkles(viewport_size, scale)
+	if level_select_active and not settings_active:
+		# Keep menu labels and buttons from showing through the rating rows.
+		_draw_level_select()
+		return
 	var logo_texture: Texture2D = MENU_LOGO_CN_TEXTURE if _is_zh_lang() else MENU_LOGO_TEXTURE
 	var logo_texture_size := Vector2(logo_texture.get_size())
 	var logo_width: float = 420.0 * scale
@@ -5255,8 +6016,6 @@ func _draw_start_menu() -> void:
 	_draw_menu_button("settings", _t("SETTING"))
 	if settings_active:
 		_draw_settings_menu()
-	elif level_select_active:
-		_draw_level_select()
 
 func _draw_level_select() -> void:
 	var viewport_size := get_viewport_rect().size
@@ -5284,6 +6043,9 @@ func _draw_level_select() -> void:
 		var number_color := Color("#f3e9cf") if unlocked else Color(0.75, 0.72, 0.66, 0.55)
 		draw_string_outline(font, Vector2(rect.position.x, text_y), label, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, chip_font, int(maxf(3.0, chip_font * 0.14)), Color("#1c1206"))
 		draw_string(font, Vector2(rect.position.x, text_y), label, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, chip_font, number_color)
+		var stars := _level_stars(level)
+		if stars > 0:
+			_draw_rating(Vector2(rect.get_center().x, rect.end.y + 15.0 * scale), 8.2 * scale, stars, false)
 	var back_rect: Rect2 = _ui_press_rect("level_select_back", level_select_buttons.get("back", Rect2()))
 	_draw_capsule_button(back_rect, _t("BACK"), MENU_BUTTON_BLUE_TEXTURE, 0.6)
 
@@ -5386,7 +6148,7 @@ func _draw_settings_menu() -> void:
 	draw_rect(Rect2(Vector2.ZERO, viewport_size), Color(0.0, 0.0, 0.0, 0.4))
 	draw_texture_rect(MENU_PANEL_TEXTURE, settings_panel_rect, false)
 	var title_size := int(maxf(24.0, 32.0 * scale))
-	var title_y: float = settings_panel_rect.position.y + 88.0 * scale
+	var title_y: float = settings_panel_rect.position.y + 84.0 * scale
 	draw_string_outline(font, Vector2(settings_panel_rect.position.x, title_y), _t("SETTINGS"), HORIZONTAL_ALIGNMENT_CENTER, settings_panel_rect.size.x, title_size, int(maxf(3.0, 5.0 * scale)), Color("#1c1206"))
 	draw_string(font, Vector2(settings_panel_rect.position.x, title_y), _t("SETTINGS"), HORIZONTAL_ALIGNMENT_CENTER, settings_panel_rect.size.x, title_size, Color("#f5d36a"))
 	var language_options := [["en", "ENGLISH"], ["zh", "简体中文"], ["zh_hant", "繁體中文"]]
@@ -5405,16 +6167,25 @@ func _draw_settings_menu() -> void:
 	var volume_up_rect: Rect2 = settings_buttons.get("volume_up", Rect2())
 	var volume_text_x: float = volume_down_rect.end.x
 	var volume_text_width: float = volume_up_rect.position.x - volume_text_x
-	var volume_caption_y: float = volume_down_rect.position.y - 14.0 * scale
-	var volume_caption_size := int(maxf(16.0, 20.0 * scale))
+	var volume_caption_y: float = volume_down_rect.position.y - 10.0 * scale
+	var volume_caption_size := int(maxf(15.0, 18.0 * scale))
 	draw_string_outline(font, Vector2(volume_text_x, volume_caption_y), _t("VOLUME"), HORIZONTAL_ALIGNMENT_CENTER, volume_text_width, volume_caption_size, int(maxf(3.0, 4.0 * scale)), Color("#1c1206"))
 	draw_string(font, Vector2(volume_text_x, volume_caption_y), _t("VOLUME"), HORIZONTAL_ALIGNMENT_CENTER, volume_text_width, volume_caption_size, Color("#f3e9cf"))
 	var volume_text_y: float = volume_down_rect.position.y + volume_down_rect.size.y * 0.68
-	var volume_text_size := int(maxf(18.0, 26.0 * scale))
+	var volume_text_size := int(maxf(18.0, 24.0 * scale))
 	draw_string_outline(font, Vector2(volume_text_x, volume_text_y), "%d%%" % _settings_volume_percent(), HORIZONTAL_ALIGNMENT_CENTER, volume_text_width, volume_text_size, int(maxf(3.0, 4.0 * scale)), Color("#1c1206"))
 	draw_string(font, Vector2(volume_text_x, volume_text_y), "%d%%" % _settings_volume_percent(), HORIZONTAL_ALIGNMENT_CENTER, volume_text_width, volume_text_size, Color("#f3e9cf"))
 	_draw_round_button(_ui_press_rect("settings_volume_down", settings_buttons.get("volume_down", Rect2())), "-")
 	_draw_round_button(_ui_press_rect("settings_volume_up", settings_buttons.get("volume_up", Rect2())), "+")
+	var vibration_rect: Rect2 = _ui_press_rect("settings_vibration", settings_buttons.get("vibration", Rect2()))
+	var vibration_label := _t("VIBRATION: ON") if settings_vibration else _t("VIBRATION: OFF")
+	var vibration_tint := Color.WHITE if settings_vibration else Color(0.52, 0.50, 0.56)
+	_draw_capsule_button(vibration_rect, vibration_label, MENU_BUTTON_PURPLE_TEXTURE, -1.0, vibration_tint)
+	if settings_vibration:
+		var vib_marker_size := int(maxf(16.0, vibration_rect.size.y * 0.34))
+		var vib_marker_y: float = vibration_rect.position.y + vibration_rect.size.y * 0.62
+		draw_string(font, Vector2(vibration_rect.position.x + vibration_rect.size.x * 0.075, vib_marker_y), "»", HORIZONTAL_ALIGNMENT_LEFT, -1, vib_marker_size, Color("#ffd873"))
+		draw_string(font, Vector2(vibration_rect.position.x, vib_marker_y), "«", HORIZONTAL_ALIGNMENT_RIGHT, vibration_rect.size.x * 0.925, vib_marker_size, Color("#ffd873"))
 	_draw_confirm_button(_ui_press_rect("settings_back", settings_buttons.get("back", Rect2())), _t("BACK"))
 
 func _draw_round_button(rect: Rect2, text: String) -> void:
@@ -5673,13 +6444,13 @@ func _draw_hud_shot_icon(center: Vector2, radius: float) -> void:
 	var draw_size := texture_size * fit
 	draw_texture_rect(HUD_SHOT_ICON_TEXTURE, Rect2(center - draw_size * 0.5, draw_size), false)
 
-func _draw_hud_star_icon(center: Vector2, radius: float) -> void:
+func _draw_hud_star_icon(center: Vector2, radius: float, tint := Color("#ffd24a")) -> void:
 	var points := PackedVector2Array()
 	for index in range(10):
 		var angle := -PI / 2.0 + float(index) * PI / 5.0
 		var point_radius := radius * 1.05 if index % 2 == 0 else radius * 0.46
 		points.append(center + Vector2(cos(angle), sin(angle)) * point_radius)
-	draw_colored_polygon(points, Color("#ffd24a"))
+	draw_colored_polygon(points, tint)
 
 func _draw_text_segments(font: Font, at: Vector2, segments: Array, font_size: int) -> void:
 	var x := at.x
@@ -5702,21 +6473,60 @@ func _draw_black_hole() -> void:
 	draw_texture_rect(BLACK_HOLE_TEXTURE, Rect2(Vector2(-draw_radius, -draw_radius), Vector2(draw_radius * 2.0, draw_radius * 2.0)), false)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
+func _render_ball_position(ball: GameBall) -> Vector2:
+	var live := ball.previous_position.lerp(ball.position, draw_step_fraction)
+	if not ball.hitstop_frozen_valid:
+		return live
+	if hitstop_timer > 0.0:
+		return ball.hitstop_frozen_pos
+	if hitstop_blend_timer > 0.0:
+		var t := 1.0 - clampf(hitstop_blend_timer / HITSTOP_BLEND_SECONDS, 0.0, 1.0)
+		return ball.hitstop_frozen_pos.lerp(live, t)
+	ball.hitstop_frozen_valid = false
+	return live
+
+func _render_ball_spin(ball: GameBall) -> float:
+	var live := lerpf(ball.previous_spin, ball.spin_angle, draw_step_fraction)
+	if not ball.hitstop_frozen_valid:
+		return live
+	if hitstop_timer > 0.0:
+		return ball.hitstop_frozen_spin
+	if hitstop_blend_timer > 0.0:
+		var t := 1.0 - clampf(hitstop_blend_timer / HITSTOP_BLEND_SECONDS, 0.0, 1.0)
+		return lerpf(ball.hitstop_frozen_spin, live, t)
+	return live
+
 func _draw_balls() -> void:
 	for ball in balls:
 		var color: Color = COLOR_VALUES[ball.color_name]
 		if ball.is_target:
+			var draw_pos: Vector2 = _render_ball_position(ball)
+			var draw_r: float = ball.radius
+			var tint_override: Color = TARGET_BALL_TINT
+			if ball.hit_punch_timer > 0.0:
+				var p: float = clampf(ball.hit_punch_timer / 0.14, 0.0, 1.0)
+				draw_r = ball.radius * (1.0 + 0.24 * sin(p * PI))
+				draw_pos += ball.hit_recoil * (p * p)
+			if ball.hit_flash_timer > 0.0:
+				tint_override = Color(1.9, 1.85, 1.8)
 			var target_texture: Texture2D = BALL_TEXTURES.get(ball.color_name)
 			if target_texture != null:
-				_draw_textured_orb(target_texture, ball.position, ball.radius + 2.2, ball.spin_angle, TARGET_BALL_TINT)
-				_draw_glass_orb_fx(ball.position, ball.radius + 2.2)
+				_draw_textured_orb(target_texture, draw_pos, draw_r + 2.2, _render_ball_spin(ball), tint_override)
+				_draw_glass_orb_fx(draw_pos, draw_r + 2.2)
 			else:
-				draw_circle(ball.position, ball.radius + 2.2, Color.BLACK)
-				draw_circle(ball.position, ball.radius, color)
+				draw_circle(draw_pos, draw_r + 2.2, Color.BLACK)
+				draw_circle(draw_pos, draw_r, color)
+			if ball.hit_flash_timer > 0.0:
+				var fa: float = clampf(ball.hit_flash_timer / 0.095, 0.0, 1.0)
+				draw_circle(draw_pos, draw_r * 0.96, Color(1.0, 0.98, 0.92, 0.58 * fa))
+				draw_arc(draw_pos, draw_r + 2.5, 0.0, TAU, 28, Color(1.0, 0.30, 0.24, 0.92 * fa), 2.8)
+			elif ball.deflect_flash_timer > 0.0:
+				var da: float = clampf(ball.deflect_flash_timer / 0.08, 0.0, 1.0)
+				draw_arc(draw_pos, draw_r + 2.2, 0.0, TAU, 24, Color(0.76, 0.80, 0.86, 0.85 * da), 2.2)
 			if ball.merged_target:
 				_draw_merged_target_spikes(ball)
 			if _level_has_target_hp():
-				_draw_target_hp(ball)
+				_draw_target_hp(ball, draw_pos)
 		else:
 			if ball.is_furball:
 				_draw_furball(ball)
@@ -5729,12 +6539,12 @@ func _draw_balls() -> void:
 			else:
 				var launcher_texture: Texture2D = BALL_TEXTURES.get(ball.color_name)
 				if launcher_texture != null:
-					_draw_metal_orb_halo(ball.position, ball.radius + 2.0, color)
-					_draw_textured_orb(launcher_texture, ball.position, ball.radius + 2.0, ball.spin_angle, PLAYER_BALL_TINT)
-					_draw_metal_orb_fx(ball.position, ball.radius + 2.0)
+					_draw_metal_orb_halo(_render_ball_position(ball), ball.radius + 2.0, color)
+					_draw_textured_orb(launcher_texture, _render_ball_position(ball), ball.radius + 2.0, _render_ball_spin(ball), PLAYER_BALL_TINT)
+					_draw_metal_orb_fx(_render_ball_position(ball), ball.radius + 2.0)
 				else:
-					draw_circle(ball.position, ball.radius + 2.0, color.lightened(0.22))
-					draw_circle(ball.position, ball.radius, color)
+					draw_circle(_render_ball_position(ball), ball.radius + 2.0, color.lightened(0.22))
+					draw_circle(_render_ball_position(ball), ball.radius, color)
 
 func _draw_textured_orb(texture: Texture2D, center: Vector2, draw_radius: float, rotation: float, tint := Color.WHITE) -> void:
 	draw_set_transform(center, rotation, Vector2.ONE)
@@ -5768,10 +6578,10 @@ func _draw_merged_target_spikes(ball: GameBall) -> void:
 	var spike_length := ball.radius * 0.60 * extension
 	var base_half_width := ball.radius * 0.15
 	for index in range(ball.spike_count):
-		var angle := ball.spin_angle + TAU * float(index) / float(ball.spike_count)
+		var angle := _render_ball_spin(ball) + TAU * float(index) / float(ball.spike_count)
 		var direction := Vector2.RIGHT.rotated(angle)
 		var normal := direction.orthogonal()
-		var base_center: Vector2 = ball.position + direction * (ball.radius * 0.90)
+		var base_center: Vector2 = _render_ball_position(ball) + direction * (ball.radius * 0.90)
 		var tip: Vector2 = base_center + direction * spike_length
 		var p1: Vector2 = base_center + normal * base_half_width
 		var p2: Vector2 = base_center - normal * base_half_width
@@ -5781,11 +6591,11 @@ func _draw_merged_target_spikes(ball: GameBall) -> void:
 		draw_circle(base_center, base_half_width * 0.85, Color("#9aa1a8"))
 
 func _draw_furball(ball: GameBall) -> void:
-	_draw_furball_body(ball.position, ball.radius, ball.spin_angle)
+	_draw_furball_body(_render_ball_position(ball), ball.radius, _render_ball_spin(ball))
 	var remaining := int(ceilf(PINK_FURBALL_LIFETIME if ball.furball_life < 0.0 else ball.furball_life))
 	var font := PIXEL_FONT
 	var font_size := int(maxf(12.0, ball.radius * 0.85))
-	draw_string(font, ball.position + Vector2(-ball.radius, font_size * 0.36), str(remaining), HORIZONTAL_ALIGNMENT_CENTER, ball.radius * 2.0, font_size, Color("#7a1040"))
+	draw_string(font, _render_ball_position(ball) + Vector2(-ball.radius, font_size * 0.36), str(remaining), HORIZONTAL_ALIGNMENT_CENTER, ball.radius * 2.0, font_size, Color("#7a1040"))
 
 func _draw_furball_body(center: Vector2, radius: float, rotation: float) -> void:
 	var glow_pulse := 0.32 + 0.14 * sin(effects_anim_time * 4.2)
@@ -5810,14 +6620,14 @@ func _draw_furball_body(center: Vector2, radius: float, rotation: float) -> void
 	draw_texture_rect(_glow_texture(), Rect2(glint_center - Vector2(radius * 0.5, radius * 0.5), Vector2(radius, radius)), false, Color(1.0, 0.94, 0.98, 0.55))
 
 func _draw_crystal_ball(ball: GameBall) -> void:
-	draw_circle(ball.position, ball.radius + 5.2, Color(0.86, 1.0, 1.0, 0.84))
-	_draw_textured_orb(BALL_TEXTURES["crystal"], ball.position, ball.radius + 1.8, ball.spin_angle)
+	draw_circle(_render_ball_position(ball), ball.radius + 5.2, Color(0.86, 1.0, 1.0, 0.84))
+	_draw_textured_orb(BALL_TEXTURES["crystal"], _render_ball_position(ball), ball.radius + 1.8, _render_ball_spin(ball))
 	var font := PIXEL_FONT
-	draw_string(font, ball.position + Vector2(-ball.radius, ball.radius * 0.42), str(ball.special_hp), HORIZONTAL_ALIGNMENT_CENTER, ball.radius * 2.0, int(ball.radius * 0.78), Color("#1b5961"))
+	draw_string(font, _render_ball_position(ball) + Vector2(-ball.radius, ball.radius * 0.42), str(ball.special_hp), HORIZONTAL_ALIGNMENT_CENTER, ball.radius * 2.0, int(ball.radius * 0.78), Color("#1b5961"))
 
 func _draw_antimatter_ball(ball: GameBall) -> void:
-	draw_circle(ball.position, ball.radius + 4.8, Color(0.42, 0.24, 0.62, 0.55))
-	_draw_textured_orb(BALL_TEXTURES["dark"], ball.position, ball.radius + 1.8, ball.spin_angle)
+	draw_circle(_render_ball_position(ball), ball.radius + 4.8, Color(0.42, 0.24, 0.62, 0.55))
+	_draw_textured_orb(BALL_TEXTURES["dark"], _render_ball_position(ball), ball.radius + 1.8, _render_ball_spin(ball))
 
 func _draw_missile_ball(ball: GameBall) -> void:
 	var base_color: Color = COLOR_VALUES.get(ball.color_name, Color("#ff8f2a"))
@@ -5825,53 +6635,107 @@ func _draw_missile_ball(ball: GameBall) -> void:
 	if ball.velocity.length_squared() > 0.001:
 		direction = ball.velocity.normalized()
 	var angle := direction.angle() + PI * 0.5
-	var flicker := 0.85 + 0.30 * sin(effects_anim_time * 26.0 + ball.position.x * 0.05)
+	var flicker := 0.85 + 0.30 * sin(effects_anim_time * 26.0 + _render_ball_position(ball).x * 0.05)
 	var texture_size := Vector2(MISSILE_BALL_TEXTURE.get_size())
 	var missile_length: float = ball.radius * 3.2
 	var missile_width: float = missile_length * texture_size.x / maxf(texture_size.y, 1.0)
 	var tint := Color.WHITE.lerp(base_color, 0.30)
-	draw_set_transform(ball.position, angle, Vector2.ONE)
+	draw_set_transform(_render_ball_position(ball), angle, Vector2.ONE)
 	var exhaust_size: float = missile_width * (0.9 + 0.35 * flicker)
 	draw_texture_rect(_glow_texture(), Rect2(Vector2(-exhaust_size * 0.5, missile_length * 0.30), Vector2(exhaust_size, exhaust_size)), false, Color(1.0, 0.60, 0.16, 0.70 * flicker))
 	draw_texture_rect(MISSILE_BALL_TEXTURE, Rect2(Vector2(-missile_width * 0.5, -missile_length * 0.5), Vector2(missile_width, missile_length)), false, tint)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-	draw_texture_rect(_glow_texture(), Rect2(ball.position - Vector2(ball.radius * 1.5, ball.radius * 1.5), Vector2(ball.radius * 3.0, ball.radius * 3.0)), false, Color(base_color.r, base_color.g, base_color.b, 0.18))
+	draw_texture_rect(_glow_texture(), Rect2(_render_ball_position(ball) - Vector2(ball.radius * 1.5, ball.radius * 1.5), Vector2(ball.radius * 3.0, ball.radius * 3.0)), false, Color(base_color.r, base_color.g, base_color.b, 0.18))
 
-func _draw_target_hp(ball: GameBall) -> void:
-	draw_circle(ball.position, ball.radius * 0.48, Color(0.0, 0.0, 0.0, 0.50))
+func _draw_target_hp(ball: GameBall, center_override := Vector2.INF) -> void:
+	var c: Vector2 = _render_ball_position(ball) if center_override == Vector2.INF else center_override
+	draw_circle(c, ball.radius * 0.48, Color(0.0, 0.0, 0.0, 0.50))
 	var font := PIXEL_FONT
 	var font_size := int(maxf(13.0, ball.radius * 0.92))
 	var text := str(ball.hp)
-	var text_position = ball.position + Vector2(-ball.radius, font_size * 0.34)
+	var text_position = c + Vector2(-ball.radius, font_size * 0.34)
 	draw_string(font, text_position, text, HORIZONTAL_ALIGNMENT_CENTER, ball.radius * 2.0, font_size, Color.WHITE)
 
-func _draw_particles() -> void:
+func _draw_particles(draw_behind := false) -> void:
 	for particle in particles:
-		var alpha = clampf(particle.life / particle.max_life, 0.0, 1.0)
-		var color = particle.color
+		if particle.behind_balls != draw_behind:
+			continue
+		var center: Vector2 = particle.previous_position.lerp(particle.position, draw_step_fraction)
+		var alpha: float = clampf(particle.life / particle.max_life, 0.0, 1.0)
+		var color: Color = particle.color
 		color.a *= alpha
-		if particle.kind == "spark":
-			var streak_end = particle.position - particle.velocity * 0.05
-			draw_line(particle.position, streak_end, color, maxf(1.4, particle.radius), true)
+		if particle.kind == "px_debris":
+			var sz: float = maxf(2.0, roundf(particle.radius * (0.45 + 0.55 * alpha)))
+			var px := Vector2(roundf(center.x - sz * 0.5), roundf(center.y - sz * 0.5))
+			draw_rect(Rect2(px - Vector2.ONE, Vector2(sz + 2.0, sz + 2.0)), Color(0.14, 0.08, 0.04, color.a * 0.88))
+			draw_rect(Rect2(px, Vector2(sz, sz)), color)
+		elif particle.kind == "px_pop":
+			var elapsed: float = particle.max_life - particle.life
+			var bright_hold := 0.20
+			var pop_a := 1.0
+			if elapsed > bright_hold:
+				var fade_dur: float = maxf(particle.max_life - bright_hold, 0.05)
+				var rem: float = clampf(particle.life / fade_dur, 0.0, 1.0)
+				pop_a = rem * rem
+			var sz: float = maxf(2.0, roundf(particle.radius * (0.35 + 0.65 * pop_a)))
+			var px := Vector2(roundf(center.x - sz * 0.5), roundf(center.y - sz * 0.5))
+			var fill_c := Color(particle.color.r, particle.color.g, particle.color.b, particle.color.a * pop_a)
+			draw_rect(Rect2(px - Vector2.ONE, Vector2(sz + 2.0, sz + 2.0)), Color(0.14, 0.07, 0.03, pop_a * 0.92))
+			draw_rect(Rect2(px, Vector2(sz, sz)), fill_c)
+		elif particle.kind == "px_spark":
+			var streak_end: Vector2 = center - particle.velocity * 0.042
+			var w: float = maxf(1.8, particle.radius)
+			draw_line(center, streak_end, Color(0.16, 0.08, 0.03, color.a * 0.85), w + 2.0, true)
+			draw_line(center, streak_end, color, w, true)
+		elif particle.kind == "broken_spike":
+			var spike_len: float = particle.radius * 0.60
+			var half_w: float = particle.radius * 0.15
+			var s_dir := Vector2.RIGHT.rotated(particle.angle)
+			var s_norm := s_dir.orthogonal()
+			var base_c: Vector2 = center - s_dir * (spike_len * 0.35)
+			var tip: Vector2 = base_c + s_dir * spike_len
+			var p1: Vector2 = base_c + s_norm * half_w
+			var p2: Vector2 = base_c - s_norm * half_w
+			draw_colored_polygon(PackedVector2Array([p1, tip, p2]), Color(0.79, 0.81, 0.83, alpha))
+			draw_line(p1, tip, Color(0.95, 0.96, 0.97, alpha), 1.8, true)
+			draw_line(p2, tip, Color(0.34, 0.36, 0.39, alpha), 1.8, true)
+			draw_line(p1, p2, Color(0.14, 0.16, 0.18, alpha * 0.90), 1.4, true)
+			draw_circle(base_c, half_w * 0.85, Color(0.60, 0.63, 0.66, alpha))
+		elif particle.kind == "px_ring":
+			var ring_p: float = 1.0 - alpha
+			var ring_r: float = particle.radius * (0.22 + 0.78 * (1.0 - pow(1.0 - ring_p, 2.0)))
+			var lw: float = maxf(1.8, 4.2 * alpha)
+			draw_arc(center, ring_r, 0.0, TAU, 36, Color(0.18, 0.10, 0.04, color.a * 0.75), lw + 2.2)
+			draw_arc(center, ring_r, 0.0, TAU, 36, color, lw)
+		elif particle.kind == "px_x":
+			var arm: float = particle.radius * (0.65 + 0.45 * (1.0 - alpha))
+			var c_out := Color(0.16, 0.18, 0.22, color.a * 0.85)
+			draw_line(center + Vector2(-arm, -arm), center + Vector2(arm, arm), c_out, 4.2)
+			draw_line(center + Vector2(arm, -arm), center + Vector2(-arm, arm), c_out, 4.2)
+			draw_line(center + Vector2(-arm, -arm), center + Vector2(arm, arm), color, 2.2)
+			draw_line(center + Vector2(arm, -arm), center + Vector2(-arm, arm), color, 2.2)
+		elif particle.kind == "spark":
+			var streak_end = center - particle.velocity * 0.05
+			draw_line(center, streak_end, color, maxf(1.4, particle.radius), true)
 			var core_color = color.lerp(Color.WHITE, 0.65)
 			core_color.a = color.a
-			draw_line(particle.position, particle.position - particle.velocity * 0.022, core_color, maxf(1.0, particle.radius * 0.6), true)
+			draw_line(center, center - particle.velocity * 0.022, core_color, maxf(1.0, particle.radius * 0.6), true)
 		elif particle.kind == "ember":
-			var flicker := 0.72 + 0.28 * sin(effects_anim_time * 31.0 + particle.position.x * 0.11)
+			var flicker := 0.72 + 0.28 * sin(effects_anim_time * 31.0 + center.x * 0.11)
 			var ember_color = color
 			ember_color.a *= flicker
 			var glow_color := Color(ember_color.r, ember_color.g, ember_color.b, ember_color.a * 0.5)
-			draw_texture_rect(_glow_texture(), Rect2(particle.position - Vector2(particle.radius * 3.0, particle.radius * 3.0), Vector2(particle.radius * 6.0, particle.radius * 6.0)), false, glow_color)
-			draw_circle(particle.position, particle.radius * (0.7 + 0.3 * flicker), ember_color)
+			draw_texture_rect(_glow_texture(), Rect2(center - Vector2(particle.radius * 3.0, particle.radius * 3.0), Vector2(particle.radius * 6.0, particle.radius * 6.0)), false, glow_color)
+			draw_circle(center, particle.radius * (0.7 + 0.3 * flicker), ember_color)
 		elif particle.kind == "flash":
 			var flash_radius = particle.radius * (0.55 + 0.65 * (1.0 - alpha))
-			draw_texture_rect(_glow_texture(), Rect2(particle.position - Vector2(flash_radius, flash_radius), Vector2(flash_radius * 2.0, flash_radius * 2.0)), false, color)
+			draw_texture_rect(_glow_texture(), Rect2(center - Vector2(flash_radius, flash_radius), Vector2(flash_radius * 2.0, flash_radius * 2.0)), false, color)
 		elif particle.kind == "ring":
 			var ring_progress = 1.0 - alpha
 			var ring_radius = particle.radius * (0.35 + 0.65 * ring_progress)
-			draw_arc(particle.position, ring_radius, 0.0, TAU, 40, color, maxf(1.5, 3.5 * alpha))
+			draw_arc(center, ring_radius, 0.0, TAU, 40, color, maxf(1.5, 3.5 * alpha))
 		else:
-			draw_circle(particle.position, particle.radius * alpha, color)
+			draw_circle(center, particle.radius * alpha, color)
 
 func _draw_launcher() -> void:
 	for color_name in COLOR_ORDER:
@@ -6145,3 +7009,467 @@ func _keyboard_color(event: InputEventKey) -> String:
 	if event.keycode == KEY_B:
 		return "blue"
 	return ""
+
+# ==============================================================================
+# GAME FEEL & FX ENGINE (fixed-step invariant visual hit-stop, shake, haptics,
+# precomputed AudioStreamWAV bank, non-overlapping popups)
+# ==============================================================================
+
+func _setup_fx_audio_bank() -> void:
+	for _i in range(FX_VOICE_COUNT):
+		var voice := AudioStreamPlayer.new()
+		add_child(voice)
+		fx_voices.append(voice)
+	fx_waves["launch_pop"] = _build_launch_pop_wave(20261231)
+	fx_waves["damage_thud"] = _build_damage_thud_wave(20261232)
+	fx_waves["spike_clang"] = _build_spike_clang_wave(20261233)
+	fx_waves["finale_chord"] = _build_finale_chord_wave()
+	fx_waves["missile_accent"] = _build_missile_accent_wave()
+	for combo_n in range(2, 8):
+		fx_waves["combo_%d" % combo_n] = _build_combo_chime_wave(combo_n)
+	for chime_step in range(COIN_CHIME_PITCH_COUNT):
+		fx_waves["coin_chime_%d" % chime_step] = _build_coin_chime_wave(chime_step)
+
+func _pack_pcm_wave(samples: PackedFloat32Array) -> AudioStreamWAV:
+	var pcm := PackedByteArray()
+	pcm.resize(samples.size() * 2)
+	for i in range(samples.size()):
+		pcm.encode_s16(i * 2, roundi(clampf(samples[i], -1.0, 1.0) * 32767.0))
+	var wave := AudioStreamWAV.new()
+	wave.format = AudioStreamWAV.FORMAT_16_BITS
+	wave.mix_rate = AUDIO_MIX_RATE
+	wave.data = pcm
+	return wave
+
+func _build_launch_pop_wave(noise_seed: int) -> AudioStreamWAV:
+	var frames := int(AUDIO_MIX_RATE * 0.065)
+	var samples := PackedFloat32Array()
+	samples.resize(frames)
+	var noise := RandomNumberGenerator.new()
+	noise.seed = noise_seed
+	var phase := 0.0
+	for i in range(frames):
+		var t := float(i) / float(AUDIO_MIX_RATE)
+		var freq := lerpf(210.0, 480.0, clampf(t / 0.055, 0.0, 1.0))
+		phase += TAU * freq / float(AUDIO_MIX_RATE)
+		var env := exp(-t * 52.0)
+		samples[i] = (sin(phase) * 0.65 + noise.randf_range(-1.0, 1.0) * exp(-t * 160.0) * 0.35) * env * 0.45
+	return _pack_pcm_wave(samples)
+
+func _build_damage_thud_wave(noise_seed: int) -> AudioStreamWAV:
+	var frames := int(AUDIO_MIX_RATE * 0.14)
+	var samples := PackedFloat32Array()
+	samples.resize(frames)
+	var noise := RandomNumberGenerator.new()
+	noise.seed = noise_seed
+	var phase := 0.0
+	for i in range(frames):
+		var t := float(i) / float(AUDIO_MIX_RATE)
+		var freq := 185.0 * exp(-t * 14.0) + 68.0
+		phase += TAU * freq / float(AUDIO_MIX_RATE)
+		var body := sin(phase) * exp(-t * 22.0) * 0.85
+		var crack := noise.randf_range(-1.0, 1.0) * exp(-t * 110.0) * 0.55
+		samples[i] = (body + crack) * 0.88
+	return _pack_pcm_wave(samples)
+
+func _build_spike_clang_wave(noise_seed: int) -> AudioStreamWAV:
+	var frames := int(AUDIO_MIX_RATE * 0.18)
+	var samples := PackedFloat32Array()
+	samples.resize(frames)
+	var noise := RandomNumberGenerator.new()
+	noise.seed = noise_seed
+	for i in range(frames):
+		var t := float(i) / float(AUDIO_MIX_RATE)
+		var metal := (
+			sin(TAU * 1620.0 * t) * 0.48 * exp(-t * 24.0)
+			+ sin(TAU * 2490.0 * t) * 0.36 * exp(-t * 32.0)
+			+ sin(TAU * 3510.0 * t) * 0.24 * exp(-t * 44.0)
+		)
+		var hit := noise.randf_range(-1.0, 1.0) * exp(-t * 220.0) * 0.55
+		samples[i] = (metal + hit) * 0.72
+	return _pack_pcm_wave(samples)
+
+func _build_combo_chime_wave(combo: int) -> AudioStreamWAV:
+	var semitones := mini(combo - 1, 6)
+	var base_f := 587.33 * pow(2.0, float(semitones) / 12.0)
+	var frames := int(AUDIO_MIX_RATE * 0.16)
+	var samples := PackedFloat32Array()
+	samples.resize(frames)
+	for i in range(frames):
+		var t := float(i) / float(AUDIO_MIX_RATE)
+		var env := exp(-t * 18.0)
+		samples[i] = (sin(TAU * base_f * t) * 0.6 + sin(TAU * base_f * 1.5 * t) * 0.35) * env * 0.42
+	return _pack_pcm_wave(samples)
+
+func _build_finale_chord_wave() -> AudioStreamWAV:
+	var frames := int(AUDIO_MIX_RATE * 0.32)
+	var samples := PackedFloat32Array()
+	samples.resize(frames)
+	var sub_phase := 0.0
+	for i in range(frames):
+		var t := float(i) / float(AUDIO_MIX_RATE)
+		var sub_f := 130.0 * exp(-t * 10.0) + 55.0
+		sub_phase += TAU * sub_f / float(AUDIO_MIX_RATE)
+		var bass := sin(sub_phase) * exp(-t * 12.0) * 0.55
+		var chord_env := minf(t / 0.015, 1.0) * exp(-t * 7.5)
+		var chord := (
+			sin(TAU * 523.25 * t) * 0.30
+			+ sin(TAU * 659.25 * t) * 0.26
+			+ sin(TAU * 783.99 * t) * 0.24
+			+ sin(TAU * 1046.5 * t) * 0.18
+		) * chord_env
+		samples[i] = (bass + chord) * 0.85
+	return _pack_pcm_wave(samples)
+
+func _build_missile_accent_wave() -> AudioStreamWAV:
+	var frames := int(AUDIO_MIX_RATE * 0.14)
+	var samples := PackedFloat32Array()
+	samples.resize(frames)
+	var f0 := 570.0
+	for i in range(frames):
+		var t := float(i) / float(AUDIO_MIX_RATE)
+		var env := exp(-t * 22.0)
+		samples[i] = (sin(TAU * f0 * t) * 0.55 + sin(TAU * f0 * 1.25 * t) * 0.35) * env * 0.42
+	return _pack_pcm_wave(samples)
+
+func _build_coin_chime_wave(pitch_index: int) -> AudioStreamWAV:
+	var frames := int(AUDIO_MIX_RATE * COIN_CHIME_DURATION)
+	var samples := PackedFloat32Array()
+	samples.resize(frames)
+	var frequency := 880.0 * pow(2.0, float(pitch_index) / 12.0)
+	for i in range(frames):
+		var t := float(i) / float(AUDIO_MIX_RATE)
+		var progress := clampf(t / COIN_CHIME_DURATION, 0.0, 1.0)
+		var envelope := pow(1.0 - progress, 1.8)
+		var tone := sin(TAU * frequency * t) * 0.82 + sin(TAU * frequency * 2.0 * t) * 0.18
+		samples[i] = tone * envelope * 0.18
+	return _pack_pcm_wave(samples)
+
+func _play_fx_sound(key: String) -> void:
+	if fx_voices.is_empty():
+		return
+	var wave: AudioStreamWAV = fx_waves.get(key)
+	if wave == null:
+		return
+	var index := next_fx_voice
+	for offset in range(fx_voices.size()):
+		var candidate := (next_fx_voice + offset) % fx_voices.size()
+		if not fx_voices[candidate].playing:
+			index = candidate
+			break
+	next_fx_voice = (index + 1) % fx_voices.size()
+	var voice := fx_voices[index]
+	voice.stream = wave
+	voice.play()
+	_update_fx_voice_gain()
+
+func _update_fx_voice_gain() -> void:
+	var active := 0
+	for voice in fx_voices:
+		if voice.playing:
+			active += 1
+	if active == 0:
+		return
+	var gain := _settings_base_db() - linear_to_db(float(active))
+	for voice in fx_voices:
+		if voice.playing:
+			voice.volume_db = gain
+
+func _step_visual_fx(delta: float) -> void:
+	if hitstop_timer > 0.0:
+		hitstop_timer = maxf(hitstop_timer - delta, 0.0)
+	elif hitstop_blend_timer > 0.0:
+		hitstop_blend_timer = maxf(hitstop_blend_timer - delta, 0.0)
+		if hitstop_blend_timer <= 0.0:
+			for ball in balls:
+				ball.hitstop_frozen_valid = false
+
+	if settings_vibration and shake_timer > 0.0:
+		shake_timer = maxf(shake_timer - delta, 0.0)
+		var decay := clampf(shake_timer / maxf(shake_duration, 0.001), 0.0, 1.0)
+		var amp := shake_amplitude * decay * decay
+		var phase := effects_anim_time * 95.0
+		position = Vector2(cos(phase) * amp, sin(phase * 1.37) * amp)
+		if shake_timer <= 0.0:
+			position = Vector2.ZERO
+	else:
+		shake_timer = 0.0
+		position = Vector2.ZERO
+
+	for ball in balls:
+		if ball.hit_flash_timer > 0.0:
+			ball.hit_flash_timer = maxf(ball.hit_flash_timer - delta, 0.0)
+		if ball.hit_punch_timer > 0.0:
+			ball.hit_punch_timer = maxf(ball.hit_punch_timer - delta, 0.0)
+		if ball.deflect_flash_timer > 0.0:
+			ball.deflect_flash_timer = maxf(ball.deflect_flash_timer - delta, 0.0)
+
+func _step_play_fx_timers(delta: float) -> void:
+	if combo_timer > 0.0:
+		combo_timer = maxf(combo_timer - delta, 0.0)
+		if combo_timer <= 0.0:
+			combo_count = 0
+
+	if finale_confetti_timer > 0.0:
+		finale_confetti_timer = maxf(finale_confetti_timer - delta, 0.0)
+		if level_complete_pending and fx_rng.randf() < 0.55 and particles.size() < 160:
+			var cx := fx_rng.randf_range(arena.position.x + 56.0, arena.end.x - 56.0)
+			var cy := fx_rng.randf_range(arena.position.y + arena.size.y * 0.25, arena.position.y + arena.size.y * 0.78)
+			var palette := [Color("#ffd84d"), Color("#ff8a2a"), Color("#4dff88"), Color("#56d6ff"), Color("#fff7d6")]
+			var col: Color = palette[fx_rng.randi_range(0, palette.size() - 1)]
+			particles.append(BurstParticle.new(
+				Vector2(cx, cy),
+				Vector2(fx_rng.randf_range(-45.0, 45.0), fx_rng.randf_range(-190.0, -90.0)),
+				col, fx_rng.randf_range(4.0, 7.0), "px_debris", fx_rng.randf_range(0.45, 0.78), false
+			))
+
+func _trigger_hitstop(seconds: float) -> void:
+	var dur := clampf(seconds, 0.0, HITSTOP_MAX_SECONDS)
+	if dur <= 0.0:
+		return
+	for ball in balls:
+		# Capture the visible pose before restarting the shared hold and blend.
+		ball.hitstop_frozen_pos = _render_ball_position(ball)
+		ball.hitstop_frozen_spin = _render_ball_spin(ball)
+		ball.hitstop_frozen_valid = true
+	hitstop_timer = maxf(hitstop_timer, dur)
+	hitstop_blend_timer = HITSTOP_BLEND_SECONDS
+
+func _trigger_shake(amplitude: float, duration: float) -> void:
+	if not settings_vibration:
+		return
+	if shake_timer <= 0.0:
+		# The last shake is over; its strength must not carry into this one.
+		shake_amplitude = 0.0
+		shake_duration = 0.0
+	shake_amplitude = maxf(shake_amplitude, clampf(amplitude, 0.0, SHAKE_MAX_AMPLITUDE))
+	shake_duration = maxf(shake_duration, clampf(duration, 0.04, SHAKE_MAX_DURATION))
+	shake_timer = shake_duration
+
+func _trigger_haptic(strength: String) -> void:
+	if not settings_vibration:
+		return
+	var profile: Dictionary = HAPTIC_PROFILES.get(strength, HAPTIC_PROFILES["light"])
+	var mini_sdk = get_node_or_null("/root/MiniGameSDK")
+	if mini_sdk != null and mini_sdk.has_method("vibrate_short"):
+		mini_sdk.vibrate_short(String(profile["wechat"]))
+		return
+	if OS.has_feature("android") or OS.has_feature("web"):
+		Input.vibrate_handheld(int(profile["ms"]), float(profile["amplitude"]))
+
+func _spawn_damage_text(text: String, at_pos: Vector2, color: Color, font_px := 26, popup_scale := true) -> void:
+	var label := Label.new()
+	label.text = text
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_override("font", PIXEL_FONT)
+	label.add_theme_font_size_override("font_size", font_px)
+	label.add_theme_color_override("font_color", color)
+	label.add_theme_color_override("font_outline_color", Color("#1c0d06"))
+	label.add_theme_constant_override("outline_size", 5)
+	label.size = Vector2(180.0, 44.0)
+	label.pivot_offset = label.size * 0.5
+	label.position = at_pos - Vector2(label.size.x * 0.5, label.size.y * 0.5)
+	label.position.x = clampf(label.position.x, 8.0, get_viewport_rect().size.x - label.size.x - 8.0)
+	if popup_scale:
+		label.scale = Vector2(0.76, 0.76)
+	add_child(label)
+	floating_texts.append(FloatingText.new(label, Vector2(0.0, -54.0), popup_scale, 0.72))
+
+func _pick_free_text_pos(anchor: Vector2, text_size: Vector2, removed: Dictionary) -> Vector2:
+	var min_x: float = arena.position.x + wall_tube_inset + text_size.x * 0.5 + 8.0
+	var max_x: float = arena.end.x - wall_tube_inset - text_size.x * 0.5 - 8.0
+	var min_y: float = arena.position.y + text_size.y * 0.5 + 16.0
+	var max_y: float = arena.end.y - text_size.y * 0.5 - 16.0
+	if min_x > max_x:
+		var mx := arena.get_center().x
+		min_x = mx; max_x = mx
+	if min_y > max_y:
+		var my := arena.get_center().y
+		min_y = my; max_y = my
+
+	var obstacles: Array[Rect2] = []
+	for ft in floating_texts:
+		if ft.label == null or not is_instance_valid(ft.label):
+			continue
+		var lbl: Label = ft.label
+		var f_sz: int = lbl.get_theme_font_size("font_size")
+		var vis_w: float = minf(lbl.size.x, PIXEL_FONT.get_string_size(lbl.text, HORIZONTAL_ALIGNMENT_LEFT, -1, f_sz).x * 1.18 + 20.0)
+		var vis_h: float = float(f_sz) * 1.35 + 14.0
+		var lc: Vector2 = lbl.position + lbl.size * 0.5
+		obstacles.append(Rect2(lc - Vector2(vis_w * 0.5, vis_h * 0.5), Vector2(vis_w, vis_h)))
+	for i in range(balls.size()):
+		if removed.has(i):
+			continue
+		var b: GameBall = balls[i]
+		if not b.is_target:
+			continue
+		var pad: float = b.radius + 24.0
+		obstacles.append(Rect2(b.position - Vector2(pad, pad), Vector2(pad * 2.0, pad * 2.0)))
+
+	var ac := arena.get_center()
+	var candidates: Array[Vector2] = [
+		anchor + Vector2(0.0, 56.0),
+		anchor + Vector2(0.0, 88.0),
+		anchor + Vector2(-78.0, 56.0),
+		anchor + Vector2(78.0, 56.0),
+		anchor + Vector2(0.0, -96.0),
+		anchor + Vector2(-92.0, -82.0),
+		anchor + Vector2(92.0, -82.0),
+		anchor + Vector2(-108.0, 0.0),
+		anchor + Vector2(108.0, 0.0),
+		Vector2(ac.x, max_y - 6.0),
+		Vector2(ac.x, min_y + 6.0),
+		Vector2(min_x + 4.0, max_y - 6.0),
+		Vector2(max_x - 4.0, max_y - 6.0),
+		Vector2(min_x + 4.0, min_y + 6.0),
+		Vector2(max_x - 4.0, min_y + 6.0),
+	]
+	var best_pos := Vector2(clampf(anchor.x, min_x, max_x), clampf(anchor.y + 56.0, min_y, max_y))
+	var best_score := 1e12
+	for raw_c in candidates:
+		var cand := Vector2(clampf(raw_c.x, min_x, max_x), clampf(raw_c.y, min_y, max_y))
+		var cand_rect := Rect2(cand - text_size * 0.5, text_size)
+		var overlap_area := 0.0
+		for obs in obstacles:
+			var inter := cand_rect.intersection(obs)
+			if inter.size.x > 0.0 and inter.size.y > 0.0:
+				overlap_area += inter.size.x * inter.size.y
+		var score := overlap_area * 100.0 + cand.distance_to(anchor)
+		if score < best_score:
+			best_score = score
+			best_pos = cand
+	return best_pos
+
+func _spawn_non_overlapping_popup(text: String, anchor: Vector2, color: Color, font_px: int, removed: Dictionary, duration := 0.85) -> void:
+	var str_size: Vector2 = PIXEL_FONT.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_px)
+	var box_size := Vector2(maxf(110.0, str_size.x * 1.18 + 20.0), float(font_px) * 1.35 + 10.0)
+	var center := _pick_free_text_pos(anchor, box_size, removed)
+	var label := Label.new()
+	label.text = text
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_override("font", PIXEL_FONT)
+	label.add_theme_font_size_override("font_size", font_px)
+	label.add_theme_color_override("font_color", color)
+	label.add_theme_color_override("font_outline_color", Color("#1c0d06"))
+	label.add_theme_constant_override("outline_size", 5)
+	label.size = box_size
+	label.pivot_offset = box_size * 0.5
+	label.position = center - box_size * 0.5
+	label.scale = Vector2(0.76, 0.76)
+	add_child(label)
+	floating_texts.append(FloatingText.new(label, Vector2.ZERO, true, duration))
+
+func _reset_level_fx_state() -> void:
+	hitstop_timer = 0.0
+	hitstop_blend_timer = 0.0
+	shake_timer = 0.0
+	combo_count = 0
+	combo_timer = 0.0
+	finale_confetti_timer = 0.0
+	position = Vector2.ZERO
+
+func _create_normal_launch_muzzle(pos: Vector2, dir: Vector2, color_name: String) -> void:
+	var base_color: Color = COLOR_VALUES.get(color_name, Color.WHITE)
+	for _i in range(7):
+		var spread := fx_rng.randf_range(-0.50, 0.50)
+		var v := dir.rotated(spread) * fx_rng.randf_range(120.0, 260.0)
+		var col := base_color.lerp(Color("#fff3cf"), fx_rng.randf_range(0.15, 0.55))
+		particles.append(BurstParticle.new(pos + dir * 10.0, v, col, fx_rng.randf_range(3.5, 6.0), "px_debris", fx_rng.randf_range(0.16, 0.28), false))
+	particles.append(BurstParticle.new(pos, Vector2.ZERO, base_color.lightened(0.25), 28.0, "px_ring", 0.18, true))
+
+func _trigger_damage_survived_fx(target_ball: GameBall, launcher_ball: GameBall, impact_pos: Vector2) -> void:
+	target_ball.hit_flash_timer = 0.095
+	target_ball.hit_punch_timer = 0.14
+	var push := target_ball.position - launcher_ball.position
+	var normal := Vector2.UP if push.length_squared() < 0.001 else push.normalized()
+	target_ball.hit_recoil = normal * 6.5
+	var base_color: Color = COLOR_VALUES.get(target_ball.color_name, Color("#ff4438"))
+	_trigger_hitstop(0.032)
+	particles.append(BurstParticle.new(target_ball.position, Vector2.ZERO, Color("#ff4a3d"), target_ball.radius * 2.1, "px_ring", 0.24, true, 0.0, 0.0, 0.032))
+	for _i in range(12):
+		var angle := normal.angle() + fx_rng.randf_range(-1.35, 1.35)
+		var spd := fx_rng.randf_range(140.0, 340.0)
+		var col := base_color.lerp(Color("#fff6d6"), fx_rng.randf_range(0.10, 0.55))
+		particles.append(BurstParticle.new(impact_pos, Vector2.RIGHT.rotated(angle) * spd, col, fx_rng.randf_range(4.0, 6.5), "px_debris", fx_rng.randf_range(0.22, 0.36), false, 0.0, 0.0, 0.032))
+	_trigger_shake(2.6, 0.09)
+	_play_fx_sound("damage_thud")
+	_trigger_haptic("light")
+
+func _create_mismatch_deflect_fx(contact: Vector2, normal: Vector2, target_ball: GameBall) -> void:
+	target_ball.deflect_flash_timer = 0.08
+	particles.append(BurstParticle.new(contact, Vector2.ZERO, Color("#dce4ee"), 11.0, "px_x", 0.18, false))
+	for _i in range(6):
+		var angle := (-normal).angle() + fx_rng.randf_range(-1.1, 1.1)
+		var spd := fx_rng.randf_range(110.0, 230.0)
+		particles.append(BurstParticle.new(contact, Vector2.RIGHT.rotated(angle) * spd, Color("#cfd8e3"), fx_rng.randf_range(3.0, 4.8), "px_debris", fx_rng.randf_range(0.14, 0.24), false))
+
+func _create_spike_deflect_fx(impact_pos: Vector2, target_ball: GameBall, launcher_ball: GameBall) -> void:
+	var push := launcher_ball.position - target_ball.position
+	var normal := Vector2.DOWN if push.length_squared() < 0.001 else push.normalized()
+	target_ball.deflect_flash_timer = 0.10
+	_trigger_hitstop(0.028)
+	particles.append(BurstParticle.new(impact_pos, Vector2.ZERO, Color("#c8d4e0"), 34.0, "px_ring", 0.22, true, 0.0, 0.0, 0.028))
+	particles.append(BurstParticle.new(impact_pos, Vector2.ZERO, Color("#f2f7fc"), 14.0, "px_x", 0.20, false, 0.0, 0.0, 0.028))
+	var spike_origin: Vector2 = target_ball.position + normal * (target_ball.radius * 0.96)
+	var spin_dir: float = 1.0 if fx_rng.randf() >= 0.5 else -1.0
+	var eject_dir: Vector2 = normal.rotated(spin_dir * fx_rng.randf_range(0.28, 0.52))
+	var spike_vel: Vector2 = eject_dir * fx_rng.randf_range(260.0, 320.0) + Vector2(0.0, -75.0)
+	particles.append(BurstParticle.new(
+		spike_origin, spike_vel, Color("#c9ced4"), target_ball.radius,
+		"broken_spike", 0.62, false, normal.angle(), spin_dir * fx_rng.randf_range(11.5, 15.0), 0.028
+	))
+	for _i in range(14):
+		var angle := normal.angle() + fx_rng.randf_range(-1.25, 1.25)
+		var spd := fx_rng.randf_range(180.0, 420.0)
+		var col := Color("#dfe7f0") if _i % 2 == 0 else Color("#95a3b3")
+		particles.append(BurstParticle.new(impact_pos, Vector2.RIGHT.rotated(angle) * spd, col, fx_rng.randf_range(3.5, 6.2), "px_debris", fx_rng.randf_range(0.20, 0.36), false, 0.0, 0.0, 0.028))
+	_trigger_shake(2.2, 0.08)
+	_play_fx_sound("spike_clang")
+	_trigger_haptic("medium")
+
+func _remaining_targets_after(removed: Dictionary) -> int:
+	var count := 0
+	for i in range(balls.size()):
+		if removed.has(i):
+			continue
+		if balls[i].is_target:
+			count += 1
+	return count
+
+func _resolve_target_pop_fx(impact_pos: Vector2, color_name: String, removed: Dictionary) -> void:
+	var is_final := _remaining_targets_after(removed) == 0 and not _any_furball_alive()
+	combo_count += 1
+	combo_timer = COMBO_WINDOW_SECONDS
+	if is_final:
+		_create_finale_explosion(impact_pos, color_name)
+		return
+	_create_explosion(impact_pos, color_name)
+	var base_color: Color = COLOR_VALUES.get(color_name, Color("#ffd84d"))
+	_trigger_hitstop(0.030)
+	particles.append(BurstParticle.new(impact_pos, Vector2.ZERO, base_color.lightened(0.25), 54.0, "px_ring", 0.24, true, 0.0, 0.0, 0.030))
+	_trigger_shake(2.2, 0.08)
+	_trigger_haptic("light")
+	if combo_count >= 2:
+		_play_fx_sound("combo_%d" % mini(combo_count, 7))
+		var combo_label := _t("COMBO x%d") % combo_count
+		_spawn_non_overlapping_popup(combo_label, impact_pos, Color("#ffd84d"), 24, removed, 0.85)
+
+func _create_finale_explosion(impact_pos: Vector2, color_name: String) -> void:
+	var base_color: Color = COLOR_VALUES.get(color_name, Color("#ffd84d"))
+	_play_explosion_sound(color_name)
+	_play_fx_sound("finale_chord")
+	_trigger_hitstop(0.072)
+	particles.append(BurstParticle.new(impact_pos, Vector2.ZERO, Color("#ffd447"), 118.0, "px_ring", 0.44, true, 0.0, 0.0, 0.072))
+	particles.append(BurstParticle.new(impact_pos, Vector2.ZERO, Color("#fff8dc"), 78.0, "px_ring", 0.30, true, 0.0, 0.0, 0.072))
+	for _i in range(28):
+		var angle := fx_rng.randf_range(0.0, TAU)
+		var spd := fx_rng.randf_range(160.0, 480.0)
+		var col := Color("#ffd84d") if _i % 2 == 0 else base_color.lerp(Color("#fff3c4"), 0.22)
+		particles.append(BurstParticle.new(impact_pos, Vector2.RIGHT.rotated(angle) * spd, col, fx_rng.randf_range(4.5, 8.0), "px_debris", fx_rng.randf_range(0.36, 0.65), false, 0.0, 0.0, 0.072))
+	for _i in range(18):
+		var angle := fx_rng.randf_range(0.0, TAU)
+		var spd := fx_rng.randf_range(340.0, 720.0)
+		particles.append(BurstParticle.new(impact_pos, Vector2.RIGHT.rotated(angle) * spd, Color("#ffea88"), fx_rng.randf_range(1.8, 3.0), "spark", fx_rng.randf_range(0.30, 0.50), false, 0.0, 0.0, 0.072))
+	_trigger_shake(5.0, 0.18)
+	_trigger_haptic("heavy")
+	finale_confetti_timer = 0.92
