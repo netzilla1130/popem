@@ -4,7 +4,19 @@
 
 [English](README.md) · [贡献指南](CONTRIBUTING.md) · [素材与第三方许可](THIRD_PARTY_NOTICES.md)
 
-<p><img src="docs/screenshots/menu.png" alt="游戏主菜单" width="270"> <img src="docs/screenshots/gameplay.png" alt="第26关混色目标" width="270"></p>
+<p><img src="docs/screenshots/menu.png" alt="游戏 0.2.0 主菜单" width="270"> <img src="docs/screenshots/gameplay.png" alt="第 5 关连击命中与道具栏" width="270"></p>
+
+## 在哪试玩
+
+可在 [itch.io](https://netzilla1130.itch.io/popem)、[TapTap 国际版](https://www.taptap.io/app/34056805)、[TapTap 国内版](https://www.taptap.cn/app/885618) 或 [B站](https://www.bilibili.com/toy/popem-breaker/index.html) 体验打包版本，也可以按下方步骤从源码直接运行。
+
+## 0.2.0 更新内容
+
+- **关卡星级与最少出手纪录**：每关按出手次数评定 1–3 星，选关页显示各关星级与最佳纪录，过关面板新增「重玩」按钮。
+- **打击感与振动设置**：加入命中顿帧与屏幕震动反馈，设置页新增振动开关，并修正英文夸奖词（`Bullseye`、`Touché`）。
+- **操作与结算优化**：震动期间自动补偿点击与拖拽坐标，26–30 关双指混色接管更顺手，最后一球用完后已排队的彩色炸弹会正常引爆结算。
+- **更稳妥的本地存档**：存档写入加入 `.bak` 备份与重试校验；清场过关后立刻离开或切到后台也会即时结算奖励与进度。
+- **首次启动自动选语与本地化补全**：首次打开按系统语言自动选择简中、繁中或英文，补齐混色、合体、导弹等中文提示与全通关结语。
 
 ## 运行
 
@@ -19,14 +31,14 @@
 
 ## 当前范围
 
-- 30 个关卡，分为六组。
+- 30 个关卡，分为六组，支持逐关星级评定与最少出手纪录。
 - 瞄准器、彩色炸弹、冻结、水晶球、反物质、追踪导弹和粉毛球。
-- 英语、简体中文、繁体中文。
-- 本地存档、选关、游戏内奖励金币和音量设置；没有支付功能。
-- 自定义球体运动与碰撞、粒子、部分合成音效和界面动画。
-- 26 项回归检查，包含触摸取消及多指干扰时不误发球或误购道具。
+- 英语、简体中文、繁体中文（首次启动按系统语言自动识别）。
+- 带 `.bak` 备份保护的本地存档、选关、游戏内奖励金币、音量与振动设置；没有支付功能。
+- 固定步长球体物理、粒子、顿帧震动、部分合成音效和界面动画。
+- 30 项回归检查，覆盖玩法、菜单、道具、触摸取消与多指归属、震动期输入补偿、双指混色接管、延迟炸弹结算与存档重试保护。
 
-这是现有 30 关版本的首次公开源码版，保留原有“试玩版通关”画面；仓库不承诺新增关卡或商业正式版的发布时间。
+商店版附带工作室片头视频，不包含在本仓库内，也不在 MIT 许可范围内。
 
 ## 测试与导出
 
@@ -36,10 +48,10 @@
 python tools/run_tests.py --godot godot
 ```
 
-Windows 可把 `godot` 换成 Godot 控制台程序的完整路径。测试在 `.test-runs/` 中的独立副本运行，存档被重定向到测试目录，不会覆盖玩家进度。日志保留在该目录。详细说明见 [tests/README.md](tests/README.md)。
+Windows 可把 `godot` 换成 Godot 控制台程序的完整路径。测试在 `.test-runs/` 中的独立副本运行，存档被重定向到测试目录（每次检查前会一并清理 `.cfg`、`.bak` 和 `.tmp`），不会覆盖玩家进度。日志保留在该目录。详细说明见 [tests/README.md](tests/README.md)。
 
 导出时在 Godot 的“项目 → 导出”中新建自己的预设，并安装对应版本的导出模板。Android 还需要配置 SDK 和 JDK。仓库不包含商店签名密钥或本机导出配置，分发衍生版本时请使用自己的应用标识和签名。
 
 ## 许可
 
-项目自有源码、文档、美术及音频在维护者拥有可授权权利的范围内采用 [MIT](LICENSE)；部分美术和音频使用 AI 辅助制作。Fusion Pixel 及其字体组件保持 **SIL OFL 1.1**，许可原文已保留。Godot 引擎及第三方组件的署名要求见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。MIT 不授予 POP'EM! 或 Netzilla Studio 商标权，也不表示官方认可衍生版本。
+项目自有源码、文档、美术及音频在维护者拥有可授权权利的范围内采用 [MIT](LICENSE)；部分美术和音频使用 AI 辅助制作。Fusion Pixel 及其字体组件保持 **SIL OFL 1.1**，许可原文已保留。商店版附带的工作室片头视频不在本仓库内，也不在 MIT 许可范围内。Godot 引擎及第三方组件的署名要求见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。MIT 不授予 POP'EM! 或 Netzilla Studio 商标权，也不表示官方认可衍生版本。

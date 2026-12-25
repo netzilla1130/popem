@@ -33,3 +33,7 @@ When distributing an exported game, include the Godot engine license and applica
 ## Names
 
 No trademark license is granted for POP'EM!, 彩弹爆爆, or Netzilla Studio. Descriptive attribution is welcome; do not imply that a modified release is an official release by the original maintainer.
+
+## Excluded store-build media
+
+Store builds include a studio intro video that is not included in this repository and is not covered by the MIT license.

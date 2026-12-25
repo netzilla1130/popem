@@ -4,7 +4,19 @@ A portrait arcade puzzle game built with **Godot 4.6** and GDScript. Pull back a
 
 [简体中文说明](README.zh-CN.md) · [Contributing](CONTRIBUTING.md) · [Licenses and asset credits](THIRD_PARTY_NOTICES.md)
 
-<p><img src="docs/screenshots/menu.png" alt="POP'EM start menu" width="270"> <img src="docs/screenshots/gameplay.png" alt="Level 26 with mixed-color targets" width="270"></p>
+<p><img src="docs/screenshots/menu.png" alt="POP'EM! 0.2.0 start menu" width="270"> <img src="docs/screenshots/gameplay.png" alt="Level 5 combo hit with active targets and power-ups" width="270"></p>
+
+## Where to play
+
+Play built web or mobile releases on [itch.io](https://netzilla1130.itch.io/popem), [TapTap International](https://www.taptap.io/app/34056805), [TapTap CN](https://www.taptap.cn/app/885618), or [Bilibili](https://www.bilibili.com/toy/popem-breaker/index.html), or run the game directly from source below.
+
+## What's new in 0.2.0
+
+- **Star ratings & best records**: Every level awards 1–3 stars based on shots used, tracks your fewest-shot best on the level-select screen, and adds a Replay button on the clear panel.
+- **Game feel & settings**: Added impact hitstop, screen shake, and a vibration toggle in Settings, plus polished English praise callouts (`Bullseye`, `Touché`).
+- **Smoother controls & combat**: Input hit-testing now compensates for screen shake, two-finger color mixing hands off cleanly on levels 26–30, and queued color bombs finish resolving after the final shot.
+- **Safer progress saving**: Progress writes now keep an atomic `.bak` backup with retry/readback verification, and clearing a level settles rewards immediately if you leave or background the app.
+- **Language detection & localization**: Fresh installs pick English, Simplified Chinese, or Traditional Chinese from the system locale, with localized mix/merge/missile callouts and an updated all-clear screen.
 
 ## Play from source
 
@@ -21,13 +33,11 @@ godot --path . --rendering-method gl_compatibility
 
 Use your mouse or touchscreen to drag a launcher ball down or sideways, then release. Match its color to a target. From level 26, drag one primary color onto another to mix: red + yellow = orange, yellow + blue = green, red + blue = purple. The in-game tutorials explain new mechanics as they unlock.
 
-## Help test the first 10 minutes
+## Feedback and bug reports
 
-I'm looking for feedback on POP'EM!'s first-time experience. If you already use Godot, about 10 minutes of play after setup would help.
+Feedback on the first 10 minutes of play is welcome whether you try a built release above or run the latest `main` branch in Godot 4.6.3 standard (non-.NET).
 
-Use the latest main branch, not the older v0.1.1-oss.1 release. Import project.godot in Godot 4.6.3 standard (non-.NET), wait for asset import, then press F5. This is a source-only test, not a prebuilt download or browser demo.
-
-Please try the first few levels and tell me:
+Please let me know:
 
 - Was it easy to launch and understand the introduction?
 - Were pulling, aiming, and releasing clear?
@@ -35,20 +45,18 @@ Please try the first few levels and tell me:
 - Does returning to the menu and choosing NEW GAME correctly restart at level 1?
 - Is the text readable in your preferred UI language: English, Simplified Chinese, or Traditional Chinese?
 
-Report bugs at https://github.com/netzilla1130/popem/issues with your OS, Godot version, commit or download date, and reproduction steps. Screenshots help; please remove personal information before posting.
-
-You don't need to finish all 30 levels. One specific confusing moment is useful feedback.
+Report bugs at https://github.com/netzilla1130/popem/issues with your OS, Godot version (or platform), commit or release version, and reproduction steps. Screenshots help; please remove personal information before posting.
 
 ## What's included
 
-- **30 levels** arranged in six groups of five.
+- **30 levels** arranged in six groups of five, with per-level 1–3 star ratings and fewest-shot records.
 - Aim assistance, color bombs, freeze, crystal balls, antimatter, tracking missiles, and a furball power-up.
-- English, Simplified Chinese, and Traditional Chinese menus and help.
-- Local progress, level selection, earned coins, and volume settings. Coins are in-game rewards; this source edition contains no payment integration.
-- Custom ball simulation, procedural impact sounds, particles, and animated UI.
-- 26 regression probes covering gameplay, menus, progression, power-ups, canceled touch gestures, and multi-touch ownership.
+- English, Simplified Chinese, and Traditional Chinese menus, popups, and help (auto-detected on first launch).
+- Local progress with `.bak` backup protection, level selection, earned coins, volume, and vibration settings. Coins are in-game rewards; this source edition contains no payment integration.
+- Custom fixed-step ball simulation, procedural impact sounds, hitstop/screen shake, particles, and animated UI.
+- 30 regression probes covering gameplay, menus, progression, power-ups, canceled touch gestures, multi-touch ownership, shake-compensated input, two-finger mix handoff, pending color bombs, and save-retry protection.
 
-This is the initial public source edition of the existing 30-level game. The game still uses the original “demo complete” end screen. Further levels and a full commercial release are not promised by this repository.
+Store builds include a studio intro video that is not included in this repository and is not covered by the MIT license.
 
 ## Development and tests
 
@@ -64,7 +72,7 @@ On Windows, pass the console executable if needed:
 python tools/run_tests.py --godot "D:/Tools/Godot/Godot_v4.6.3-stable_win64_console.exe"
 ```
 
-The runner creates an isolated project under `.test-runs/`, redirects the test copy's save file, imports resources, checks startup, and runs every probe. It checks exit status, Godot errors, and success markers. It does not overwrite a player's saved progress. Logs and a JSON result remain in that ignored directory for inspection. See [tests/README.md](tests/README.md).
+The runner creates an isolated project under `.test-runs/`, redirects the test copy's save file (cleaning `.cfg`, `.bak`, and `.tmp` files between probes), imports resources, checks startup, and runs every probe. It checks exit status, Godot errors, and success markers. It does not overwrite a player's saved progress. Logs and a JSON result remain in that ignored directory for inspection. See [tests/README.md](tests/README.md).
 
 | Path | Purpose |
 | --- | --- |
@@ -82,6 +90,6 @@ Use Godot's **Project → Export** and install matching 4.6.3 export templates. 
 
 ## License and attribution
 
-Project-owned code, documentation, artwork, and audio in this repository are offered under the [MIT License](LICENSE), to the extent the maintainer holds licensable rights. The art/audio includes AI-assisted material. **Fusion Pixel Font and its incorporated font components remain under SIL OFL 1.1**, with notices preserved in `assets/fonts/`.
+Project-owned code, documentation, artwork, and audio in this repository are offered under the [MIT License](LICENSE), to the extent the maintainer holds licensable rights. The art/audio includes AI-assisted material. **Fusion Pixel Font and its incorporated font components remain under SIL OFL 1.1**, with notices preserved in `assets/fonts/`. Store builds include a studio intro video that is not in this repository and is not covered by the MIT license.
 
 Godot itself is a separately licensed MIT engine. Retain its license and relevant third-party notices when distributing an exported game. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The MIT grant does not grant trademark rights to the POP'EM! or Netzilla Studio names or imply endorsement of a fork.
