@@ -3,7 +3,7 @@ config_version=5
 [application]
 
 config/name="POP'EM!"
-config/version="0.2.0"
+config/version="0.2.1"
 config/name_localized={
 "zh": "彩弹爆爆",
 "zh_CN": "彩弹爆爆"
