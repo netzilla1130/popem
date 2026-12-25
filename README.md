@@ -4,11 +4,17 @@ A portrait arcade puzzle game built with **Godot 4.6** and GDScript. Pull back a
 
 [简体中文说明](README.zh-CN.md) · [Contributing](CONTRIBUTING.md) · [Licenses and asset credits](THIRD_PARTY_NOTICES.md)
 
-<p><img src="docs/screenshots/menu.png" alt="POP'EM! 0.2.0 start menu" width="270"> <img src="docs/screenshots/gameplay.png" alt="Level 5 combo hit with active targets and power-ups" width="270"></p>
+<p><img src="docs/screenshots/menu.png" alt="POP'EM! 0.2.1 start menu" width="270"> <img src="docs/screenshots/gameplay.png" alt="Level 5 combo hit with active targets and power-ups" width="270"></p>
 
 ## Where to play
 
 Play built web or mobile releases on [itch.io](https://netzilla1130.itch.io/popem), [TapTap International](https://www.taptap.io/app/34056805), [TapTap CN](https://www.taptap.cn/app/885618), or [Bilibili](https://www.bilibili.com/toy/popem-breaker/index.html), or run the game directly from source below.
+
+## What's new in 0.2.1
+
+- **New effects** for Freeze, Antimatter, and color mixing: frost spreads across the table, black holes shrink to a point before they burst, and a successful mix stands out more.
+- **Color Bomb countdown:** matching targets pulse faster and faster, with a tick, before the bomb goes off.
+- **Clearer dialogs:** the failed panel no longer covers the level info, and the picture holds still while the game is paused.
 
 ## What's new in 0.2.0
 
@@ -54,7 +60,7 @@ Report bugs at https://github.com/netzilla1130/popem/issues with your OS, Godot 
 - English, Simplified Chinese, and Traditional Chinese menus, popups, and help (auto-detected on first launch).
 - Local progress with `.bak` backup protection, level selection, earned coins, volume, and vibration settings. Coins are in-game rewards; this source edition contains no payment integration.
 - Custom fixed-step ball simulation, procedural impact sounds, hitstop/screen shake, particles, and animated UI.
-- 30 regression probes covering gameplay, menus, progression, power-ups, canceled touch gestures, multi-touch ownership, shake-compensated input, two-finger mix handoff, pending color bombs, and save-retry protection.
+- 31 regression probes covering gameplay, menus, progression, power-ups, canceled touch gestures, multi-touch ownership, shake-compensated input, two-finger mix handoff, pending color bombs, color-bomb countdown ticks, and save-retry protection.
 
 Store builds include a studio intro video that is not included in this repository and is not covered by the MIT license.
 

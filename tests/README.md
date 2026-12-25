@@ -2,7 +2,7 @@
 
 Run the suite through `python tools/run_tests.py --godot <executable>` from the repository root. Python 3.10+ and Godot 4.6.3 standard edition are required.
 
-The suite contains **30 probes** (32 total checks including fresh resource import and the startup smoke check):
+The suite contains **31 probes** (33 total checks including fresh resource import and the startup smoke check):
 
 - **Core gameplay & UI (24 probes)**: Menus and saved settings, level selection, tutorial retries, reward calculations, shot limits and target speed range, wall collisions, mixed colors and launcher limits, missiles, shields/spikes, crystal impacts, black-hole swallowing, power-up purchase/help flows, furball behavior, praise popups (`Bullseye`, `Touché`, etc.), and the all-clear dialog. The failure-dialog probe also checks that a queued paid color bomb settles after the final shot expires.
 - **Touch cancellation (`probe_touch_cancel.gd`)**: Canceled ordinary and mixed-color pulls must not fire, and canceled power-up taps must not spend coins, while genuine releases still work afterward.
@@ -10,6 +10,7 @@ The suite contains **30 probes** (32 total checks including fresh resource impor
 - **Shake-compensated input (`probe_shake_input.gd`)**: Pause button, launcher edge hits, drag tracking, vertical release, and power-up bar touches stay aligned while screen shake offsets the scene position, without mutating the shared `InputEvent`.
 - **Two-finger mix handoff (`probe_mix_handoff.gd`)**: Verifies levels 26–30 cleanly hand off from a locked single-finger drag mix to two-finger mixing without leaving stale mix state or firing phantom shots.
 - **Queued color bombs (`probe_pending_color_bombs.gd`)**: Verifies single and staggered paid color bombs stay queued after the final shot is spent, clear targets on schedule, trigger completion when clearing the last target, and trigger failure when targets remain.
+- **Color-bomb countdown ticks (`probe_bomb_countdown.gd`)**: Verifies a single color bomb plays 3 ticks, three queued colors sound only for the oldest bomb at most once per frame with unchanged rhythm, a duplicate same-color bomb refunds silently with 0 ticks, a staggered different-color bomb takes over with only its remaining ticks after the first detonates, and pausing freezes the bomb timer.
 - **Atomic save retry & backup protection (`probe_save_retry.gd`)**: Simulates rename, backup, and direct-readback faults to verify `.bak` protection, one-shot direct retry with readback verification, localized save-failure notices, and blocked-write preservation.
 
 These input probes feed synthetic events directly to the game's input handler and do not replace physical touchscreen testing.

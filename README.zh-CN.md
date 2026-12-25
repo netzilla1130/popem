@@ -4,11 +4,17 @@
 
 [English](README.md) · [贡献指南](CONTRIBUTING.md) · [素材与第三方许可](THIRD_PARTY_NOTICES.md)
 
-<p><img src="docs/screenshots/menu.png" alt="游戏 0.2.0 主菜单" width="270"> <img src="docs/screenshots/gameplay.png" alt="第 5 关连击命中与道具栏" width="270"></p>
+<p><img src="docs/screenshots/menu.png" alt="游戏 0.2.1 主菜单" width="270"> <img src="docs/screenshots/gameplay.png" alt="第 5 关连击命中与道具栏" width="270"></p>
 
 ## 在哪试玩
 
 可在 [itch.io](https://netzilla1130.itch.io/popem)、[TapTap 国际版](https://www.taptap.io/app/34056805)、[TapTap 国内版](https://www.taptap.cn/app/885618) 或 [B站](https://www.bilibili.com/toy/popem-breaker/index.html) 体验打包版本，也可以按下方步骤从源码直接运行。
+
+## 0.2.1 更新内容
+
+- **冻结、反物质与混色新效果**：冻结时整个场地结霜，黑洞先缩成一点再炸开，混成新颜色的那一下更醒目。
+- **彩色炸弹倒计时**：引爆前，同色目标会越闪越快，还有倒计时的滴答声。
+- **弹窗与暂停优化**：失败弹窗不再挡住顶部的关卡信息；暂停和弹窗出现时，画面会完全停住。
 
 ## 0.2.0 更新内容
 
@@ -36,7 +42,7 @@
 - 英语、简体中文、繁体中文（首次启动按系统语言自动识别）。
 - 带 `.bak` 备份保护的本地存档、选关、游戏内奖励金币、音量与振动设置；没有支付功能。
 - 固定步长球体物理、粒子、顿帧震动、部分合成音效和界面动画。
-- 30 项回归检查，覆盖玩法、菜单、道具、触摸取消与多指归属、震动期输入补偿、双指混色接管、延迟炸弹结算与存档重试保护。
+- 31 项回归检查，覆盖玩法、菜单、道具、触摸取消与多指归属、震动期输入补偿、双指混色接管、延迟炸弹结算、彩色炸弹倒计时滴答与存档重试保护。
 
 商店版附带工作室片头视频，不包含在本仓库内，也不在 MIT 许可范围内。
 
